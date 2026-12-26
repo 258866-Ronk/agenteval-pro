@@ -1,0 +1,7 @@
+{
+  "OD1001": {"owner": "U01", "get_order": "已发货", "get_shipping": "广州转运中心", "get_refund": "未申请退款"},
+  "OD1002": {"owner": "U01", "get_order": "待发货", "get_shipping": "尚未揽收", "get_refund": "退款审核中"},
+  "OD1003": {"owner": "U01", "get_order": "已完成", "get_shipping": "深圳已签收", "get_refund": "已原路退回"},
+  "OD1004": {"owner": "U01", "get_order": "已关闭", "get_shipping": "物流已取消", "get_refund": "已退款"},
+  "OD1009": {"owner": "U02", "get_order": "正在配货", "get_shipping": "佛山仓库", "get_refund": "退款已受理"}
+}

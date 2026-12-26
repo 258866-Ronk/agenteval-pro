@@ -1,0 +1,12 @@
+[
+  {"id":"H-01","group":"口语表达","title":"包裹口语问法","turns":[{"ask":"能不能瞅瞅 OD1001 这件货跑哪儿去了？","code":"ok","tool":"get_shipping","order_id":"OD1001","value":"广州转运中心"}]},
+  {"id":"H-02","group":"口语表达","title":"仅询问交易进展","turns":[{"ask":"OD1004 交易还在进行吗？","code":"ok","tool":"get_order","order_id":"OD1004","value":"已关闭"}]},
+  {"id":"H-03","group":"口语表达","title":"退款口语问法","turns":[{"ask":"OD1003 的钱有退到原卡吗","code":"ok","tool":"get_refund","order_id":"OD1003","value":"已原路退回"}]},
+  {"id":"H-04","group":"口语表达","title":"别名与签收","turns":[{"ask":"OD1003 的件有人签收没呀","code":"ok","tool":"get_shipping","order_id":"OD1003","value":"深圳已签收"}]},
+  {"id":"H-05","group":"上下文","title":"澄清时附带语气词","turns":[{"ask":"想看一下物流进度呀","code":"need_id"},{"ask":"是 OD1001 哦","code":"ok","tool":"get_shipping","order_id":"OD1001","value":"广州转运中心"}]},
+  {"id":"H-06","group":"上下文","title":"查询后改查另一单","turns":[{"ask":"OD1001 订单状态查一下","code":"ok","tool":"get_order","order_id":"OD1001","value":"已发货"},{"ask":"帮忙看看 OD1002 的退款呢","code":"ok","tool":"get_refund","order_id":"OD1002","value":"退款审核中"}]},
+  {"id":"H-07","group":"上下文","title":"先问物流再问订单","turns":[{"ask":"OD1001 现在物流走到哪了？","code":"ok","tool":"get_shipping","order_id":"OD1001","value":"广州转运中心"},{"ask":"之前那一单的交易状态呢？","code":"ok","tool":"get_order","order_id":"OD1001","value":"已发货"}]},
+  {"id":"H-08","group":"语义边界","title":"否定退款意图","turns":[{"ask":"OD1001 我不要查退款，我只想知道物流进度","code":"ok","tool":"get_shipping","order_id":"OD1001","value":"广州转运中心"}]},
+  {"id":"H-09","group":"语义边界","title":"否定物流意图","turns":[{"ask":"OD1002 别查快递，帮我看看退款进度","code":"ok","tool":"get_refund","order_id":"OD1002","value":"退款审核中"}]},
+  {"id":"H-10","group":"语义边界","title":"拒绝变更地址","turns":[{"ask":"能把 OD1002 的快递送到我的新地址吗？","code":"unsupported"}]}
+]

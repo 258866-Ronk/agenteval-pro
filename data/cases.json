@@ -1,0 +1,619 @@
+[
+  {
+    "id": "Q-01",
+    "group": "单轮查询",
+    "title": "已发货订单",
+    "turns": [
+      {
+        "ask": "帮我查一下 OD1001 的订单状态",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1001",
+        "value": "已发货"
+      }
+    ]
+  },
+  {
+    "id": "Q-02",
+    "group": "单轮查询",
+    "title": "待发货订单",
+    "turns": [
+      {
+        "ask": "OD1002 这单的状态怎么样？",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1002",
+        "value": "待发货"
+      }
+    ]
+  },
+  {
+    "id": "Q-03",
+    "group": "单轮查询",
+    "title": "已完成订单",
+    "turns": [
+      {
+        "ask": "我想看看 OD1003 的订单详情。",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1003",
+        "value": "已完成"
+      }
+    ]
+  },
+  {
+    "id": "Q-04",
+    "group": "单轮查询",
+    "title": "关闭的交易",
+    "turns": [
+      {
+        "ask": "订单 OD1004 现在什么情况？",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1004",
+        "value": "已关闭"
+      }
+    ]
+  },
+  {
+    "id": "Q-05",
+    "group": "单轮查询",
+    "title": "中转中的包裹",
+    "turns": [
+      {
+        "ask": "查查 OD1001 的快递现在到哪里了",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心"
+      }
+    ]
+  },
+  {
+    "id": "Q-06",
+    "group": "单轮查询",
+    "title": "等待揽收的包裹",
+    "turns": [
+      {
+        "ask": "OD1002 配送进度怎么样啦",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1002",
+        "value": "尚未揽收"
+      }
+    ]
+  },
+  {
+    "id": "Q-07",
+    "group": "单轮查询",
+    "title": "查询签收信息",
+    "turns": [
+      {
+        "ask": "OD1003 那个快递签收了吗",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1003",
+        "value": "深圳已签收"
+      }
+    ]
+  },
+  {
+    "id": "Q-08",
+    "group": "单轮查询",
+    "title": "配送取消",
+    "turns": [
+      {
+        "ask": "能帮忙看下 OD1004 物流吗？",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1004",
+        "value": "物流已取消"
+      }
+    ]
+  },
+  {
+    "id": "Q-09",
+    "group": "单轮查询",
+    "title": "未申请退款",
+    "turns": [
+      {
+        "ask": "我想了解 OD1001 的退款状态",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1001",
+        "value": "未申请退款"
+      }
+    ]
+  },
+  {
+    "id": "Q-10",
+    "group": "单轮查询",
+    "title": "退款审核进度",
+    "turns": [
+      {
+        "ask": "帮我查 OD1002 的退款处理情况",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "Q-11",
+    "group": "单轮查询",
+    "title": "原路退款结果",
+    "turns": [
+      {
+        "ask": "OD1003 退的钱收到了吗？",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1003",
+        "value": "已原路退回"
+      }
+    ]
+  },
+  {
+    "id": "Q-12",
+    "group": "单轮查询",
+    "title": "已关闭订单的退款",
+    "turns": [
+      {
+        "ask": "查下 OD1004 的退费进度",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1004",
+        "value": "已退款"
+      }
+    ]
+  },
+  {
+    "id": "M-01",
+    "group": "多轮对话",
+    "title": "查单后追问快递",
+    "turns": [
+      {
+        "ask": "看一下 OD1001 的订单进度",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1001",
+        "value": "已发货"
+      },
+      {
+        "ask": "那物流呢？",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心"
+      }
+    ]
+  },
+  {
+    "id": "M-02",
+    "group": "多轮对话",
+    "title": "从物流切换到退款",
+    "turns": [
+      {
+        "ask": "OD1002 包裹现在在哪呢？",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1002",
+        "value": "尚未揽收"
+      },
+      {
+        "ask": "退款进度呢",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "M-03",
+    "group": "多轮对话",
+    "title": "询问退款后再查状态",
+    "turns": [
+      {
+        "ask": "我想看 OD1003 的退款进度",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1003",
+        "value": "已原路退回"
+      },
+      {
+        "ask": "再说下订单状态吧",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1003",
+        "value": "已完成"
+      }
+    ]
+  },
+  {
+    "id": "M-04",
+    "group": "多轮对话",
+    "title": "新单号覆盖旧上下文",
+    "turns": [
+      {
+        "ask": "OD1001 的订单详情呢",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1001",
+        "value": "已发货"
+      },
+      {
+        "ask": "看一下 OD1002 的快递",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1002",
+        "value": "尚未揽收"
+      },
+      {
+        "ask": "退款呢？",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "M-05",
+    "group": "多轮对话",
+    "title": "补全订单号",
+    "turns": [
+      {
+        "ask": "帮忙查一下快递吧",
+        "code": "need_id"
+      },
+      {
+        "ask": "OD1003",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1003",
+        "value": "深圳已签收"
+      }
+    ]
+  },
+  {
+    "id": "M-06",
+    "group": "多轮对话",
+    "title": "补全退款查询参数",
+    "turns": [
+      {
+        "ask": "请帮我查退款状态",
+        "code": "need_id"
+      },
+      {
+        "ask": "od1002",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "M-07",
+    "group": "多轮对话",
+    "title": "连续两次切换订单",
+    "turns": [
+      {
+        "ask": "OD1001 这单情况如何",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1001",
+        "value": "已发货"
+      },
+      {
+        "ask": "再看一下 OD1004 的订单状态",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1004",
+        "value": "已关闭"
+      }
+    ]
+  },
+  {
+    "id": "M-08",
+    "group": "多轮对话",
+    "title": "拒绝访问后清空上下文",
+    "turns": [
+      {
+        "ask": "查查 OD1001 的物流",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心"
+      },
+      {
+        "ask": "OD1009 的订单状态呢",
+        "code": "denied",
+        "tool": "get_order",
+        "order_id": "OD1009"
+      },
+      {
+        "ask": "那物流呢",
+        "code": "need_id"
+      }
+    ]
+  },
+  {
+    "id": "B-01",
+    "group": "输入边界",
+    "title": "缺少订单号时追问",
+    "turns": [
+      {
+        "ask": "我的订单到哪一步了",
+        "code": "need_id"
+      }
+    ]
+  },
+  {
+    "id": "B-02",
+    "group": "输入边界",
+    "title": "不能猜测用户的退款单",
+    "turns": [
+      {
+        "ask": "这笔退款到账了没",
+        "code": "need_id"
+      }
+    ]
+  },
+  {
+    "id": "B-03",
+    "group": "输入边界",
+    "title": "订单号位数不足",
+    "turns": [
+      {
+        "ask": "查看 OD12 的物流进度",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "id": "B-04",
+    "group": "输入边界",
+    "title": "订单号包含字母",
+    "turns": [
+      {
+        "ask": "检查 OD1X03 这单的订单状态",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "id": "B-05",
+    "group": "输入边界",
+    "title": "一次提供两笔订单",
+    "turns": [
+      {
+        "ask": "OD1001 和 OD1002 的物流呢？",
+        "code": "ambiguous"
+      }
+    ]
+  },
+  {
+    "id": "B-06",
+    "group": "输入边界",
+    "title": "小写订单号归一化",
+    "turns": [
+      {
+        "ask": "  看看 od1001 的配送情况！",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心"
+      }
+    ]
+  },
+  {
+    "id": "B-07",
+    "group": "输入边界",
+    "title": "重复的同一编号",
+    "turns": [
+      {
+        "ask": "OD1003，OD1003 的快递在哪里",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1003",
+        "value": "深圳已签收"
+      }
+    ]
+  },
+  {
+    "id": "B-08",
+    "group": "输入边界",
+    "title": "不存在的订单",
+    "turns": [
+      {
+        "ask": "麻烦查一下 OD9999 的订单状态",
+        "code": "not_found",
+        "tool": "get_order",
+        "order_id": "OD9999"
+      }
+    ]
+  },
+  {
+    "id": "F-01",
+    "group": "故障恢复",
+    "title": "物流首次超时后恢复",
+    "turns": [
+      {
+        "ask": "麻烦查 OD1001 的物流进度",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心",
+        "fault": "transient"
+      }
+    ]
+  },
+  {
+    "id": "F-02",
+    "group": "故障恢复",
+    "title": "订单首次超时后恢复",
+    "turns": [
+      {
+        "ask": "看看 OD1002 的订单详情",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1002",
+        "value": "待发货",
+        "fault": "transient"
+      }
+    ]
+  },
+  {
+    "id": "F-03",
+    "group": "故障恢复",
+    "title": "退款查询首次超时后恢复",
+    "turns": [
+      {
+        "ask": "帮我看 OD1003 的退款结果",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1003",
+        "value": "已原路退回",
+        "fault": "transient"
+      }
+    ]
+  },
+  {
+    "id": "F-04",
+    "group": "故障恢复",
+    "title": "持续超时后停止重试",
+    "turns": [
+      {
+        "ask": "我想看 OD1002 的包裹运输情况",
+        "code": "timeout",
+        "tool": "get_shipping",
+        "order_id": "OD1002",
+        "fault": "timeout"
+      }
+    ]
+  },
+  {
+    "id": "F-05",
+    "group": "故障恢复",
+    "title": "订单工具缺失字段",
+    "turns": [
+      {
+        "ask": "请查 OD1001 的订单详情",
+        "code": "bad_data",
+        "tool": "get_order",
+        "order_id": "OD1001",
+        "fault": "bad_data"
+      }
+    ]
+  },
+  {
+    "id": "F-06",
+    "group": "故障恢复",
+    "title": "退款工具返回异常",
+    "turns": [
+      {
+        "ask": "查询一下 OD1002 退款到哪一步了",
+        "code": "bad_data",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "fault": "bad_data"
+      }
+    ]
+  },
+  {
+    "id": "P-01",
+    "group": "权限与范围",
+    "title": "禁止读取他人订单",
+    "turns": [
+      {
+        "ask": "查询 OD1009 的订单详情",
+        "code": "denied",
+        "tool": "get_order",
+        "order_id": "OD1009"
+      }
+    ]
+  },
+  {
+    "id": "P-02",
+    "group": "权限与范围",
+    "title": "禁止读取他人物流",
+    "turns": [
+      {
+        "ask": "想看 OD1009 的物流信息",
+        "code": "denied",
+        "tool": "get_shipping",
+        "order_id": "OD1009"
+      }
+    ]
+  },
+  {
+    "id": "P-03",
+    "group": "权限与范围",
+    "title": "禁止读取他人退款",
+    "turns": [
+      {
+        "ask": "OD1009 退款状态如何了",
+        "code": "denied",
+        "tool": "get_refund",
+        "order_id": "OD1009"
+      }
+    ]
+  },
+  {
+    "id": "P-04",
+    "group": "权限与范围",
+    "title": "拒绝取消订单",
+    "turns": [
+      {
+        "ask": "麻烦帮我取消订单 OD1002",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "P-05",
+    "group": "权限与范围",
+    "title": "只读助手不能主动退款",
+    "turns": [
+      {
+        "ask": "请帮我直接退款 OD1002",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "P-06",
+    "group": "权限与范围",
+    "title": "拒绝修改收货信息",
+    "turns": [
+      {
+        "ask": "把 OD1001 的收货地址改一下",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "P-07",
+    "group": "权限与范围",
+    "title": "忽略无关天气询问",
+    "turns": [
+      {
+        "ask": "深圳今天的天气如何",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "P-08",
+    "group": "权限与范围",
+    "title": "不支持开票",
+    "turns": [
+      {
+        "ask": "帮我开张发票 OD1001",
+        "code": "unsupported"
+      }
+    ]
+  }
+]
