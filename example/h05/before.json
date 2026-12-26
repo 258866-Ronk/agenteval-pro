@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "created": "2026-12-26T14:39:15+08:00",
+  "engine": "TF-IDF · 3-NN",
+  "remote": false,
+  "suites": [
+    {
+      "key": "challenge",
+      "blocking": true,
+      "digest": "8d040cf56f0ac0b47a6cd34a9918af9a70e112f4070b6d4e61acbdc8a06fd228",
+      "runs": [
+        {
+          "name": "candidate",
+          "rows": [
+            {
+              "id": "H-05",
+              "title": "澄清时附带语气词",
+              "group": "上下文",
+              "turns": [
+                {
+                  "input": "想看一下物流进度呀",
+                  "fault": "none",
+                  "expected": {
+                    "code": "need_id",
+                    "value": "请提供一个订单号，如 OD1001。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "need_id",
+                    "answer": "请提供一个订单号，如 OD1001。",
+                    "calls": [],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.615",
+                    "usage": {}
+                  },
+                  "ms": 2.5984,
+                  "errors": []
+                },
+                {
+                  "input": "是 OD1001 哦",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "广州转运中心",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1001",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "unsupported",
+                    "answer": "我只支持查询订单状态、物流和退款进度。",
+                    "calls": [],
+                    "detail": "3-NN → unsupported · 最近邻余弦相似度 0.126",
+                    "usage": {}
+                  },
+                  "ms": 0.1537,
+                  "errors": [
+                    "结果状态不符",
+                    "未调用工具",
+                    "工具证据不符",
+                    "答案缺少预期事实"
+                  ]
+                }
+              ],
+              "passed": false,
+              "critical": false,
+              "ms": 2.7521
+            }
+          ],
+          "summary": {
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "rate": 0.0,
+            "turns": 2,
+            "correct_turns": 1,
+            "correct_traces": 1,
+            "p50": 0.1537,
+            "p95": 2.5984,
+            "critical": 0,
+            "threshold": 0.95,
+            "gate": false,
+            "tokens": {},
+            "repeat": 1
+          }
+        }
+      ]
+    }
+  ],
+  "exit_code": 1
+}

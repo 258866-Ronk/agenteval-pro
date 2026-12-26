@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "created": "2026-12-26T14:40:07+08:00",
+  "engine": "TF-IDF · 3-NN",
+  "remote": false,
+  "suites": [
+    {
+      "key": "challenge",
+      "blocking": true,
+      "digest": "8d040cf56f0ac0b47a6cd34a9918af9a70e112f4070b6d4e61acbdc8a06fd228",
+      "runs": [
+        {
+          "name": "candidate",
+          "rows": [
+            {
+              "id": "H-05",
+              "title": "澄清时附带语气词",
+              "group": "上下文",
+              "turns": [
+                {
+                  "input": "想看一下物流进度呀",
+                  "fault": "none",
+                  "expected": {
+                    "code": "need_id",
+                    "value": "请提供一个订单号，如 OD1001。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "need_id",
+                    "answer": "请提供一个订单号，如 OD1001。",
+                    "calls": [],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.615",
+                    "usage": {}
+                  },
+                  "ms": 0.6863,
+                  "errors": []
+                },
+                {
+                  "input": "是 OD1001 哦",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "广州转运中心",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1001",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1001 的物流进度为广州转运中心。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1001",
+                        "status": "ok",
+                        "value": "广州转运中心"
+                      }
+                    ],
+                    "detail": "识别到补充订单号 · 沿用上轮查询 get_shipping",
+                    "usage": {}
+                  },
+                  "ms": 0.0979,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.7842
+            }
+          ],
+          "summary": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "rate": 1.0,
+            "turns": 2,
+            "correct_turns": 2,
+            "correct_traces": 2,
+            "p50": 0.0979,
+            "p95": 0.6863,
+            "critical": 0,
+            "threshold": 0.95,
+            "gate": true,
+            "tokens": {},
+            "repeat": 1
+          }
+        }
+      ]
+    }
+  ],
+  "exit_code": 0
+}
