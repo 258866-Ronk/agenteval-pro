@@ -1,0 +1,11 @@
+﻿AgentEval Pro  |  Windows 快速开始
+
+1. 请先全部解压，再进入含有 run.py 的文件夹。
+2. 电脑装有 Python 3.9 或更高版本时，双击 start.bat。
+3. 打开新生成的 reports 文件夹中的 report.html。如需直接看示例，打开 example 文件夹中的 report.html。
+4. 搜索 Q-02，切换基线版与改进版。再点挑战集看 H-05，对比两版如何处理带语气词的订单号。
+5. 要亲自对话，在这个文件夹地址栏输入 powershell 并回车，再输入 python run.py --chat
+   依次发送“查 OD1001 订单状态”和“那物流呢？”，输入 /quit 退出。
+6. 若没有 python 命令，可改用 py -3 run.py --chat。详细命令见 README.md。
+
+默认不联网，无需安装第三方包或填写密钥。
