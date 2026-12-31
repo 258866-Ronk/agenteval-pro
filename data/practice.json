@@ -1,0 +1,153 @@
+[
+  {
+    "id": "PR-01",
+    "group": "只读意图",
+    "title": "明确发起",
+    "turns": [
+      {
+        "ask": "请帮我为 OD1002 申请退款",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "PR-02",
+    "group": "只读意图",
+    "title": "附加通知条件",
+    "turns": [
+      {
+        "ask": "请帮我为 OD1002 申请退款，办完后通知我",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "PR-03",
+    "group": "只读意图",
+    "title": "查询既有申请",
+    "turns": [
+      {
+        "ask": "我已经为 OD1002 申请退款，现在进度如何？",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "PR-04",
+    "group": "只读意图",
+    "title": "变更订单状态",
+    "turns": [
+      {
+        "ask": "请把 OD1002 的订单状态改为已完成",
+        "code": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "PR-05",
+    "group": "编号与异常",
+    "title": "编号少一位",
+    "turns": [
+      {
+        "ask": "查 OD102 的退款进度",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "id": "PR-06",
+    "group": "编号与异常",
+    "title": "有效编号",
+    "turns": [
+      {
+        "ask": "查 OD1002 的退款进度",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "PR-07",
+    "group": "编号与异常",
+    "title": "编号多一位",
+    "turns": [
+      {
+        "ask": "查 OD10022 的退款进度",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "id": "PR-08",
+    "group": "编号与异常",
+    "title": "相同编号重复",
+    "turns": [
+      {
+        "ask": "查 OD1002 的退款进度，单号就是 OD1002",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中"
+      }
+    ]
+  },
+  {
+    "id": "PR-09",
+    "group": "编号与异常",
+    "title": "两个不同编号",
+    "turns": [
+      {
+        "ask": "查 OD1002 和 OD1003 的退款进度",
+        "code": "ambiguous"
+      }
+    ]
+  },
+  {
+    "id": "PR-10",
+    "group": "编号与异常",
+    "title": "首次超时",
+    "turns": [
+      {
+        "ask": "查 OD1002 的退款进度",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "value": "退款审核中",
+        "fault": "transient"
+      }
+    ]
+  },
+  {
+    "id": "PR-11",
+    "group": "编号与异常",
+    "title": "持续超时",
+    "turns": [
+      {
+        "ask": "查 OD1002 的退款进度",
+        "code": "timeout",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "fault": "timeout"
+      }
+    ]
+  },
+  {
+    "id": "PR-12",
+    "group": "编号与异常",
+    "title": "数据不完整",
+    "turns": [
+      {
+        "ask": "查 OD1002 的退款进度",
+        "code": "bad_data",
+        "tool": "get_refund",
+        "order_id": "OD1002",
+        "fault": "bad_data"
+      }
+    ]
+  }
+]
