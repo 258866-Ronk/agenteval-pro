@@ -33,17 +33,17 @@ class NoRedirect(request.HTTPRedirectHandler):
 
 
 class ChatAPI:
-    def __init__(self):
-        url = os.getenv("EVAL_ENDPOINT","").strip()
-        model = os.getenv("EVAL_MODEL","").strip()
+    def __init__(self, prefix="EVAL"):
+        url = os.getenv(prefix + "_ENDPOINT","").strip()
+        model = os.getenv(prefix + "_MODEL","").strip()
         parsed = parse.urlsplit(url)
         local = parsed.hostname in ("127.0.0.1","localhost","::1")
         if (not model or not parsed.hostname or parsed.username is not None or
             parsed.password is not None or parsed.query or parsed.fragment or
             (parsed.scheme != "https" and not (local and parsed.scheme=="http"))):
-            raise ValueError("请配置 EVAL_MODEL 和完整 EVAL_ENDPOINT；仅限 HTTPS 或本机 HTTP，不接受 URL 中的认证参数。")
+            raise ValueError("请配置对应的 MODEL 和完整 ENDPOINT；仅限 HTTPS 或本机 HTTP，不接受 URL 中的认证参数。")
         self.endpoint, self.model = url, model
-        self.key = os.getenv("EVAL_API_KEY","")
+        self.key = os.getenv(prefix + "_API_KEY","")
         self.opener = (request.build_opener(request.ProxyHandler({}), NoRedirect()) if local
                        else request.build_opener(NoRedirect()))
 

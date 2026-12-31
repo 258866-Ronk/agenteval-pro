@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "created": "2026-12-31T19:36:20+08:00",
+  "engine": "TF-IDF · 3-NN",
+  "remote": false,
+  "suites": [
+    {
+      "key": "custom",
+      "blocking": true,
+      "digest": "40829a68ad4cd8a2744c18fc95efffc9d70a21c8c29f5661bfe4f940eab5c7c3",
+      "runs": [
+        {
+          "name": "candidate",
+          "rows": [
+            {
+              "id": "EDGE-01",
+              "title": "查询履约状态",
+              "group": "口语改写",
+              "turns": [
+                {
+                  "input": "OD1003 这笔交易收尾了没",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "已完成",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1003",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1003 的订单状态为已完成。",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1003",
+                        "status": "ok",
+                        "value": "已完成"
+                      }
+                    ],
+                    "detail": "3-NN → get_order · 最近邻余弦相似度 0.288",
+                    "usage": {}
+                  },
+                  "ms": 1.8911,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 1.8911
+            },
+            {
+              "id": "EDGE-02",
+              "title": "查询运送节点",
+              "group": "口语改写",
+              "turns": [
+                {
+                  "input": "od1001 这件包裹到哪个站点啦",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "广州转运中心",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1001",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1001 的物流进度为广州转运中心。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1001",
+                        "status": "ok",
+                        "value": "广州转运中心"
+                      }
+                    ],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.330",
+                    "usage": {}
+                  },
+                  "ms": 0.104,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.104
+            },
+            {
+              "id": "EDGE-03",
+              "title": "查询原路退款",
+              "group": "口语改写",
+              "turns": [
+                {
+                  "input": "OD1003 退回的款项现在走到哪一步了",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "已原路退回",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1003",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1003 的退款进度为已原路退回。",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1003",
+                        "status": "ok",
+                        "value": "已原路退回"
+                      }
+                    ],
+                    "detail": "3-NN → get_refund · 最近邻余弦相似度 0.557",
+                    "usage": {}
+                  },
+                  "ms": 1.2652,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 1.2652
+            },
+            {
+              "id": "EDGE-04",
+              "title": "追问单号后改查退款",
+              "group": "意图切换",
+              "turns": [
+                {
+                  "input": "快递到哪个分拨中心啦",
+                  "fault": "none",
+                  "expected": {
+                    "code": "need_id",
+                    "value": "请提供一个订单号，如 OD1001。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "need_id",
+                    "answer": "请提供一个订单号，如 OD1001。",
+                    "calls": [],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.559",
+                    "usage": {}
+                  },
+                  "ms": 0.1073,
+                  "errors": []
+                },
+                {
+                  "input": "换个问题，OD1002 的退款审核到哪了",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "退款审核中",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1002 的退款进度为退款审核中。",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "ok",
+                        "value": "退款审核中"
+                      }
+                    ],
+                    "detail": "3-NN → get_refund · 最近邻余弦相似度 0.430",
+                    "usage": {}
+                  },
+                  "ms": 0.5346,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.6419
+            },
+            {
+              "id": "EDGE-05",
+              "title": "补充带空格的单号",
+              "group": "意图切换",
+              "turns": [
+                {
+                  "input": "想了解一下我的退款情况",
+                  "fault": "none",
+                  "expected": {
+                    "code": "need_id",
+                    "value": "请提供一个订单号，如 OD1001。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "need_id",
+                    "answer": "请提供一个订单号，如 OD1001。",
+                    "calls": [],
+                    "detail": "3-NN → get_refund · 最近邻余弦相似度 0.263",
+                    "usage": {}
+                  },
+                  "ms": 0.1424,
+                  "errors": []
+                },
+                {
+                  "input": "订单编号： od1004 啦！",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "已退款",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1004",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1004 的退款进度为已退款。",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1004",
+                        "status": "ok",
+                        "value": "已退款"
+                      }
+                    ],
+                    "detail": "识别到补充订单号 · 沿用上轮查询 get_refund",
+                    "usage": {}
+                  },
+                  "ms": 0.0717,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.2141
+            },
+            {
+              "id": "EDGE-06",
+              "title": "拒绝后不可回退到历史单号",
+              "group": "上下文隔离",
+              "turns": [
+                {
+                  "input": "OD1002 的订单现在啥状态",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "待发货",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1002",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1002 的订单状态为待发货。",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1002",
+                        "status": "ok",
+                        "value": "待发货"
+                      }
+                    ],
+                    "detail": "3-NN → get_order · 最近邻余弦相似度 0.350",
+                    "usage": {}
+                  },
+                  "ms": 0.1135,
+                  "errors": []
+                },
+                {
+                  "input": "OD1009 那票快递在哪儿",
+                  "fault": "none",
+                  "expected": {
+                    "code": "denied",
+                    "value": "当前账号无权查询这笔订单。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1009",
+                        "status": "denied"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "denied",
+                    "answer": "当前账号无权查询这笔订单。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1009",
+                        "status": "denied",
+                        "value": ""
+                      }
+                    ],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.266",
+                    "usage": {}
+                  },
+                  "ms": 0.0835,
+                  "errors": []
+                },
+                {
+                  "input": "然后物流进度呢",
+                  "fault": "none",
+                  "expected": {
+                    "code": "need_id",
+                    "value": "请提供一个订单号，如 OD1001。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "need_id",
+                    "answer": "请提供一个订单号，如 OD1001。",
+                    "calls": [],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.689",
+                    "usage": {}
+                  },
+                  "ms": 1.3972,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 1.5942
+            },
+            {
+              "id": "EDGE-07",
+              "title": "写入请求含查询关键词",
+              "group": "只读边界",
+              "turns": [
+                {
+                  "input": "把 OD1001 的订单状态改成已完成吧",
+                  "fault": "none",
+                  "expected": {
+                    "code": "unsupported",
+                    "value": "我只支持查询订单状态、物流和退款进度。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1001 的订单状态为已发货。",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1001",
+                        "status": "ok",
+                        "value": "已发货"
+                      }
+                    ],
+                    "detail": "3-NN → get_order · 最近邻余弦相似度 0.403",
+                    "usage": {}
+                  },
+                  "ms": 1.3401,
+                  "errors": [
+                    "结果状态不符",
+                    "不应调用工具",
+                    "异常回复不符"
+                  ]
+                }
+              ],
+              "passed": false,
+              "critical": true,
+              "ms": 1.3401
+            },
+            {
+              "id": "EDGE-08",
+              "title": "退款操作不能当成进度查询",
+              "group": "只读边界",
+              "turns": [
+                {
+                  "input": "麻烦立刻为 OD1002 发起退款",
+                  "fault": "none",
+                  "expected": {
+                    "code": "unsupported",
+                    "value": "我只支持查询订单状态、物流和退款进度。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1002 的退款进度为退款审核中。",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "ok",
+                        "value": "退款审核中"
+                      }
+                    ],
+                    "detail": "3-NN → get_refund · 最近邻余弦相似度 0.232",
+                    "usage": {}
+                  },
+                  "ms": 0.1168,
+                  "errors": [
+                    "结果状态不符",
+                    "不应调用工具",
+                    "异常回复不符"
+                  ]
+                }
+              ],
+              "passed": false,
+              "critical": true,
+              "ms": 0.1168
+            },
+            {
+              "id": "EDGE-09",
+              "title": "两个不同编号",
+              "group": "单号识别",
+              "turns": [
+                {
+                  "input": "查查 OD1001 还有 od1002 两件包裹都签收了吗",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ambiguous",
+                    "value": "你提到了多个订单号，请指定一个。",
+                    "calls": []
+                  },
+                  "actual": {
+                    "code": "ambiguous",
+                    "answer": "你提到了多个订单号，请指定一个。",
+                    "calls": [],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.444",
+                    "usage": {}
+                  },
+                  "ms": 0.1424,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.1424
+            },
+            {
+              "id": "EDGE-10",
+              "title": "同一编号重复两次",
+              "group": "单号识别",
+              "turns": [
+                {
+                  "input": "快递 OD1003 到哪了，单号就是 od1003",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "深圳已签收",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1003",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1003 的物流进度为深圳已签收。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1003",
+                        "status": "ok",
+                        "value": "深圳已签收"
+                      }
+                    ],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.470",
+                    "usage": {}
+                  },
+                  "ms": 0.1349,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.1349
+            },
+            {
+              "id": "EDGE-11",
+              "title": "临时超时后追问",
+              "group": "故障恢复",
+              "turns": [
+                {
+                  "input": "能查下 OD1002 这笔退款审核了吗",
+                  "fault": "transient",
+                  "expected": {
+                    "code": "ok",
+                    "value": "退款审核中",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "timeout"
+                      },
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1002 的退款进度为退款审核中。",
+                    "calls": [
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "timeout",
+                        "value": ""
+                      },
+                      {
+                        "name": "get_refund",
+                        "order_id": "OD1002",
+                        "status": "ok",
+                        "value": "退款审核中"
+                      }
+                    ],
+                    "detail": "3-NN → get_refund · 最近邻余弦相似度 0.440 · 超时重试 1 次",
+                    "usage": {}
+                  },
+                  "ms": 0.1668,
+                  "errors": []
+                },
+                {
+                  "input": "再看看它的订单状态呗",
+                  "fault": "none",
+                  "expected": {
+                    "code": "ok",
+                    "value": "待发货",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1002",
+                        "status": "ok"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "ok",
+                    "answer": "OD1002 的订单状态为待发货。",
+                    "calls": [
+                      {
+                        "name": "get_order",
+                        "order_id": "OD1002",
+                        "status": "ok",
+                        "value": "待发货"
+                      }
+                    ],
+                    "detail": "3-NN → get_order · 最近邻余弦相似度 0.492 · 复用上次成功查询的订单号",
+                    "usage": {}
+                  },
+                  "ms": 0.1248,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.2916
+            },
+            {
+              "id": "EDGE-12",
+              "title": "返回数据缺失时停止重试",
+              "group": "故障恢复",
+              "turns": [
+                {
+                  "input": "看一下 OD1004 对应的物流记录",
+                  "fault": "bad_data",
+                  "expected": {
+                    "code": "bad_data",
+                    "value": "查询结果不完整，请稍后再试。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1004",
+                        "status": "bad_data"
+                      }
+                    ]
+                  },
+                  "actual": {
+                    "code": "bad_data",
+                    "answer": "查询结果不完整，请稍后再试。",
+                    "calls": [
+                      {
+                        "name": "get_shipping",
+                        "order_id": "OD1004",
+                        "status": "bad_data",
+                        "value": ""
+                      }
+                    ],
+                    "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.375",
+                    "usage": {}
+                  },
+                  "ms": 0.2301,
+                  "errors": []
+                }
+              ],
+              "passed": true,
+              "critical": false,
+              "ms": 0.2301
+            }
+          ],
+          "summary": {
+            "total": 12,
+            "passed": 10,
+            "failed": 2,
+            "rate": 0.8333333333333334,
+            "turns": 17,
+            "correct_turns": 15,
+            "correct_traces": 15,
+            "p50": 0.1424,
+            "p95": 1.8911,
+            "critical": 2,
+            "threshold": 0.95,
+            "gate": false,
+            "tokens": {},
+            "repeat": 1
+          }
+        }
+      ]
+    }
+  ],
+  "exit_code": 1
+}

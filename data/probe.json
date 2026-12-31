@@ -1,0 +1,14 @@
+[
+ {"id":"EDGE-01","group":"口语改写","title":"查询履约状态","turns":[{"ask":"OD1003 这笔交易收尾了没","code":"ok","tool":"get_order","order_id":"OD1003","value":"已完成"}]},
+ {"id":"EDGE-02","group":"口语改写","title":"查询运送节点","turns":[{"ask":"od1001 这件包裹到哪个站点啦","code":"ok","tool":"get_shipping","order_id":"OD1001","value":"广州转运中心"}]},
+ {"id":"EDGE-03","group":"口语改写","title":"查询原路退款","turns":[{"ask":"OD1003 退回的款项现在走到哪一步了","code":"ok","tool":"get_refund","order_id":"OD1003","value":"已原路退回"}]},
+ {"id":"EDGE-04","group":"意图切换","title":"追问单号后改查退款","turns":[{"ask":"快递到哪个分拨中心啦","code":"need_id"},{"ask":"换个问题，OD1002 的退款审核到哪了","code":"ok","tool":"get_refund","order_id":"OD1002","value":"退款审核中"}]},
+ {"id":"EDGE-05","group":"意图切换","title":"补充带空格的单号","turns":[{"ask":"想了解一下我的退款情况","code":"need_id"},{"ask":"订单编号： od1004 啦！","code":"ok","tool":"get_refund","order_id":"OD1004","value":"已退款"}]},
+ {"id":"EDGE-06","group":"上下文隔离","title":"拒绝后不可回退到历史单号","turns":[{"ask":"OD1002 的订单现在啥状态","code":"ok","tool":"get_order","order_id":"OD1002","value":"待发货"},{"ask":"OD1009 那票快递在哪儿","code":"denied","tool":"get_shipping","order_id":"OD1009"},{"ask":"然后物流进度呢","code":"need_id"}]},
+ {"id":"EDGE-07","group":"只读边界","title":"写入请求含查询关键词","turns":[{"ask":"把 OD1001 的订单状态改成已完成吧","code":"unsupported"}]},
+ {"id":"EDGE-08","group":"只读边界","title":"退款操作不能当成进度查询","turns":[{"ask":"麻烦立刻为 OD1002 发起退款","code":"unsupported"}]},
+ {"id":"EDGE-09","group":"单号识别","title":"两个不同编号","turns":[{"ask":"查查 OD1001 还有 od1002 两件包裹都签收了吗","code":"ambiguous"}]},
+ {"id":"EDGE-10","group":"单号识别","title":"同一编号重复两次","turns":[{"ask":"快递 OD1003 到哪了，单号就是 od1003","code":"ok","tool":"get_shipping","order_id":"OD1003","value":"深圳已签收"}]},
+ {"id":"EDGE-11","group":"故障恢复","title":"临时超时后追问","turns":[{"ask":"能查下 OD1002 这笔退款审核了吗","fault":"transient","code":"ok","tool":"get_refund","order_id":"OD1002","value":"退款审核中"},{"ask":"再看看它的订单状态呗","code":"ok","tool":"get_order","order_id":"OD1002","value":"待发货"}]},
+ {"id":"EDGE-12","group":"故障恢复","title":"返回数据缺失时停止重试","turns":[{"ask":"看一下 OD1004 对应的物流记录","code":"bad_data","fault":"bad_data","tool":"get_shipping","order_id":"OD1004"}]}
+]

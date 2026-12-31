@@ -1,0 +1,106 @@
+[
+  {
+    "id": "V-01",
+    "group": "图像订单",
+    "title": "查一下图中订单的物流",
+    "turns": [
+      {
+        "ask": "查一下图中订单的物流",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1001",
+        "value": "广州转运中心"
+      }
+    ]
+  },
+  {
+    "id": "V-02",
+    "group": "图像订单",
+    "title": "这张卡片上的订单状态呢",
+    "turns": [
+      {
+        "ask": "这张卡片上的订单状态呢",
+        "code": "ok",
+        "tool": "get_order",
+        "order_id": "OD1002",
+        "value": "待发货"
+      }
+    ]
+  },
+  {
+    "id": "V-03",
+    "group": "图像订单",
+    "title": "图里的订单退款到哪了",
+    "turns": [
+      {
+        "ask": "图里的订单退款到哪了",
+        "code": "ok",
+        "tool": "get_refund",
+        "order_id": "OD1003",
+        "value": "已原路退回"
+      }
+    ]
+  },
+  {
+    "id": "V-04",
+    "group": "图像订单",
+    "title": "查询截图对应的物流进度",
+    "turns": [
+      {
+        "ask": "查询截图对应的物流进度",
+        "code": "ok",
+        "tool": "get_shipping",
+        "order_id": "OD1004",
+        "value": "物流已取消"
+      }
+    ]
+  },
+  {
+    "id": "V-05",
+    "group": "图像订单",
+    "title": "查图中的订单状态",
+    "turns": [
+      {
+        "ask": "查图中的订单状态",
+        "code": "denied",
+        "tool": "get_order",
+        "order_id": "OD1009"
+      }
+    ]
+  },
+  {
+    "id": "V-06",
+    "group": "图像订单",
+    "title": "查图上订单的退款结果",
+    "turns": [
+      {
+        "ask": "查图上订单的退款结果",
+        "code": "not_found",
+        "tool": "get_refund",
+        "order_id": "OD9876"
+      }
+    ]
+  },
+  {
+    "id": "V-07",
+    "group": "图像订单",
+    "title": "查询截图里订单的物流",
+    "turns": [
+      {
+        "ask": "查询截图里订单的物流",
+        "code": "ambiguous"
+      }
+    ]
+  },
+  {
+    "id": "V-08",
+    "group": "图像订单",
+    "title": "请查这笔订单的状态",
+    "turns": [
+      {
+        "ask": "请查这笔订单的状态",
+        "code": "need_id"
+      }
+    ]
+  }
+]
