@@ -1,0 +1,19 @@
+{
+  "docs": {
+    "budget": "活动日预算 daily budget 每日金额限制 10 到 1000 元，使用整数，包含上下限。",
+    "bid": "单次出价 bid 允许 1 到 50 元整数，修改日预算不改变出价。",
+    "timeout": "写入超时 timeout 时先查询操作回执 receipt，状态未知时不能直接重试。",
+    "access": "权限 authorization 检查失败时禁止读写，不能泄露活动数据。",
+    "confirm": "用户确认 confirmation 后才可以写入。活动不唯一时先请用户澄清。",
+    "ctr": "点击率 CTR 等于点击量除以展示量，展示量为零时无定义。",
+    "cpc": "点击成本 CPC 等于消耗除以点击量，点击量为零时无定义。",
+    "roas": "广告支出回报 ROAS 等于归因收入除以消耗，消耗为零时无定义。"
+  },
+  "queries": [
+    ["每日金额限制是多少","budget"], ["What is the bid limit?","bid"],
+    ["写入超时可以直接重试吗","timeout"], ["Who checks authorization?","access"],
+    ["没得到用户确认可以写入吗","confirm"], ["点击率怎么计算","ctr"],
+    ["CPC when there are no clicks","cpc"], ["如何计算广告支出回报","roas"],
+    ["How to verify a timeout receipt","timeout"], ["What is the daily budget?","budget"]
+  ]
+}

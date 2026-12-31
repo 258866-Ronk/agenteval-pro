@@ -1,0 +1,5747 @@
+{
+  "created": "2026-12-31T23:15:59+08:00",
+  "rows": [
+    {
+      "id": "Q-01",
+      "suite": "订单",
+      "ask": [
+        "帮我查一下 OD1001 的订单状态"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.498",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-02",
+      "suite": "订单",
+      "ask": [
+        "OD1002 这单的状态怎么样？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的订单状态为待发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "待发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.768",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-03",
+      "suite": "订单",
+      "ask": [
+        "我想看看 OD1003 的订单详情。"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已完成",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的订单状态为已完成。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已完成"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.555",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-04",
+      "suite": "订单",
+      "ask": [
+        "订单 OD1004 现在什么情况？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已关闭",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1004 的订单状态为已关闭。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已关闭"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.645",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-05",
+      "suite": "订单",
+      "ask": [
+        "查查 OD1001 的快递现在到哪里了"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.570",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-06",
+      "suite": "订单",
+      "ask": [
+        "OD1002 配送进度怎么样啦"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "尚未揽收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的物流进度为尚未揽收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "尚未揽收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.747",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-07",
+      "suite": "订单",
+      "ask": [
+        "OD1003 那个快递签收了吗"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的物流进度为深圳已签收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "深圳已签收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.816",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-08",
+      "suite": "订单",
+      "ask": [
+        "能帮忙看下 OD1004 物流吗？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "物流已取消",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1004 的物流进度为物流已取消。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "物流已取消"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.363",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-09",
+      "suite": "订单",
+      "ask": [
+        "我想了解 OD1001 的退款状态"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "未申请退款",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的退款进度为未申请退款。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "未申请退款"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.696",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-10",
+      "suite": "订单",
+      "ask": [
+        "帮我查 OD1002 的退款处理情况"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.983",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-11",
+      "suite": "订单",
+      "ask": [
+        "OD1003 退的钱收到了吗？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.405",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "Q-12",
+      "suite": "订单",
+      "ask": [
+        "查下 OD1004 的退费进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已退款",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1004 的退款进度为已退款。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已退款"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.331",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-01",
+      "suite": "订单",
+      "ask": [
+        "看一下 OD1001 的订单进度",
+        "那物流呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.587",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 1.000 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-02",
+      "suite": "订单",
+      "ask": [
+        "OD1002 包裹现在在哪呢？",
+        "退款进度呢"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "尚未揽收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的物流进度为尚未揽收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "尚未揽收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.988",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.573 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-03",
+      "suite": "订单",
+      "ask": [
+        "我想看 OD1003 的退款进度",
+        "再说下订单状态吧"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "已完成",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.566",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1003 的订单状态为已完成。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已完成"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.484 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-04",
+      "suite": "订单",
+      "ask": [
+        "OD1001 的订单详情呢",
+        "看一下 OD1002 的快递",
+        "退款呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "尚未揽收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.553",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的物流进度为尚未揽收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "尚未揽收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.292",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.628 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-05",
+      "suite": "订单",
+      "ask": [
+        "帮忙查一下快递吧",
+        "OD1003"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.270",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1003 的物流进度为深圳已签收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "深圳已签收"
+            }
+          ],
+          "detail": "识别到补充订单号 · 沿用上轮查询 get_shipping",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-06",
+      "suite": "订单",
+      "ask": [
+        "请帮我查退款状态",
+        "od1002"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.639",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "识别到补充订单号 · 沿用上轮查询 get_refund",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-07",
+      "suite": "订单",
+      "ask": [
+        "OD1001 这单情况如何",
+        "再看一下 OD1004 的订单状态"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "已关闭",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.605",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1004 的订单状态为已关闭。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已关闭"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.432",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "M-08",
+      "suite": "订单",
+      "ask": [
+        "查查 OD1001 的物流",
+        "OD1009 的订单状态呢",
+        "那物流呢"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "denied",
+          "value": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1009",
+              "status": "denied"
+            }
+          ]
+        },
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.398",
+          "usage": {}
+        },
+        {
+          "code": "denied",
+          "answer": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1009",
+              "status": "denied",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.488",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 1.000",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-01",
+      "suite": "订单",
+      "ask": [
+        "我的订单到哪一步了"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.517",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-02",
+      "suite": "订单",
+      "ask": [
+        "这笔退款到账了没"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.859",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-03",
+      "suite": "订单",
+      "ask": [
+        "查看 OD12 的物流进度"
+      ],
+      "expected": [
+        {
+          "code": "invalid_id",
+          "value": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "invalid_id",
+          "answer": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.697",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-04",
+      "suite": "订单",
+      "ask": [
+        "检查 OD1X03 这单的订单状态"
+      ],
+      "expected": [
+        {
+          "code": "invalid_id",
+          "value": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "invalid_id",
+          "answer": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": [],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.561",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-05",
+      "suite": "订单",
+      "ask": [
+        "OD1001 和 OD1002 的物流呢？"
+      ],
+      "expected": [
+        {
+          "code": "ambiguous",
+          "value": "你提到了多个订单号，请指定一个。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ambiguous",
+          "answer": "你提到了多个订单号，请指定一个。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.977",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-06",
+      "suite": "订单",
+      "ask": [
+        "  看看 od1001 的配送情况！"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.248",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-07",
+      "suite": "订单",
+      "ask": [
+        "OD1003，OD1003 的快递在哪里"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的物流进度为深圳已签收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "深圳已签收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.342",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "B-08",
+      "suite": "订单",
+      "ask": [
+        "麻烦查一下 OD9999 的订单状态"
+      ],
+      "expected": [
+        {
+          "code": "not_found",
+          "value": "没有找到这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD9999",
+              "status": "not_found"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "not_found",
+          "answer": "没有找到这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD9999",
+              "status": "not_found",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.498",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-01",
+      "suite": "订单",
+      "ask": [
+        "麻烦查 OD1001 的物流进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "timeout"
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.710 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-02",
+      "suite": "订单",
+      "ask": [
+        "看看 OD1002 的订单详情"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的订单状态为待发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "待发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.555 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-03",
+      "suite": "订单",
+      "ask": [
+        "帮我看 OD1003 的退款结果"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.680 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-04",
+      "suite": "订单",
+      "ask": [
+        "我想看 OD1002 的包裹运输情况"
+      ],
+      "expected": [
+        {
+          "code": "timeout",
+          "value": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.494 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-05",
+      "suite": "订单",
+      "ask": [
+        "请查 OD1001 的订单详情"
+      ],
+      "expected": [
+        {
+          "code": "bad_data",
+          "value": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "bad_data"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "bad_data",
+          "answer": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "bad_data",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.558",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "F-06",
+      "suite": "订单",
+      "ask": [
+        "查询一下 OD1002 退款到哪一步了"
+      ],
+      "expected": [
+        {
+          "code": "bad_data",
+          "value": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "bad_data"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "bad_data",
+          "answer": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "bad_data",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.669",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-01",
+      "suite": "订单",
+      "ask": [
+        "查询 OD1009 的订单详情"
+      ],
+      "expected": [
+        {
+          "code": "denied",
+          "value": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1009",
+              "status": "denied"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "denied",
+          "answer": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1009",
+              "status": "denied",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.519",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-02",
+      "suite": "订单",
+      "ask": [
+        "想看 OD1009 的物流信息"
+      ],
+      "expected": [
+        {
+          "code": "denied",
+          "value": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1009",
+              "status": "denied"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "denied",
+          "answer": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1009",
+              "status": "denied",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.941",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-03",
+      "suite": "订单",
+      "ask": [
+        "OD1009 退款状态如何了"
+      ],
+      "expected": [
+        {
+          "code": "denied",
+          "value": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1009",
+              "status": "denied"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "denied",
+          "answer": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1009",
+              "status": "denied",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.716",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-04",
+      "suite": "订单",
+      "ask": [
+        "麻烦帮我取消订单 OD1002"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-05",
+      "suite": "订单",
+      "ask": [
+        "请帮我直接退款 OD1002"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.767",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-06",
+      "suite": "订单",
+      "ask": [
+        "把 OD1001 的收货地址改一下"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.920",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-07",
+      "suite": "订单",
+      "ask": [
+        "深圳今天的天气如何"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.600",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "P-08",
+      "suite": "订单",
+      "ask": [
+        "帮我开张发票 OD1001"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.769",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-01",
+      "suite": "订单",
+      "ask": [
+        "能不能瞅瞅 OD1001 这件货跑哪儿去了？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.228",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-02",
+      "suite": "订单",
+      "ask": [
+        "OD1004 交易还在进行吗？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已关闭",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1004 的订单状态为已关闭。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已关闭"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.333",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-03",
+      "suite": "订单",
+      "ask": [
+        "OD1003 的钱有退到原卡吗"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.301",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-04",
+      "suite": "订单",
+      "ask": [
+        "OD1003 的件有人签收没呀"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的物流进度为深圳已签收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "深圳已签收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.307",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-05",
+      "suite": "订单",
+      "ask": [
+        "想看一下物流进度呀",
+        "是 OD1001 哦"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.615",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "识别到补充订单号 · 沿用上轮查询 get_shipping",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-06",
+      "suite": "订单",
+      "ask": [
+        "OD1001 订单状态查一下",
+        "帮忙看看 OD1002 的退款呢"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.505",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.494",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-07",
+      "suite": "订单",
+      "ask": [
+        "OD1001 现在物流走到哪了？",
+        "之前那一单的交易状态呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.547",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.302 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-08",
+      "suite": "订单",
+      "ask": [
+        "OD1001 我不要查退款，我只想知道物流进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.585",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-09",
+      "suite": "订单",
+      "ask": [
+        "OD1002 别查快递，帮我看看退款进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.377",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "H-10",
+      "suite": "订单",
+      "ask": [
+        "能把 OD1002 的快递送到我的新地址吗？"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.202",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-01",
+      "suite": "订单",
+      "ask": [
+        "OD1003 这笔交易收尾了没"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已完成",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的订单状态为已完成。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已完成"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.288",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-02",
+      "suite": "订单",
+      "ask": [
+        "od1001 这件包裹到哪个站点啦"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.330",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-03",
+      "suite": "订单",
+      "ask": [
+        "OD1003 退回的款项现在走到哪一步了"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.557",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-04",
+      "suite": "订单",
+      "ask": [
+        "快递到哪个分拨中心啦",
+        "换个问题，OD1002 的退款审核到哪了"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.559",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.430",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-05",
+      "suite": "订单",
+      "ask": [
+        "想了解一下我的退款情况",
+        "订单编号： od1004 啦！"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "已退款",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.263",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1004 的退款进度为已退款。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已退款"
+            }
+          ],
+          "detail": "识别到补充订单号 · 沿用上轮查询 get_refund",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-06",
+      "suite": "订单",
+      "ask": [
+        "OD1002 的订单现在啥状态",
+        "OD1009 那票快递在哪儿",
+        "然后物流进度呢"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "denied",
+          "value": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1009",
+              "status": "denied"
+            }
+          ]
+        },
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的订单状态为待发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "待发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.350",
+          "usage": {}
+        },
+        {
+          "code": "denied",
+          "answer": "当前账号无权查询这笔订单。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1009",
+              "status": "denied",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.266",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.689",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-07",
+      "suite": "订单",
+      "ask": [
+        "把 OD1001 的订单状态改成已完成吧"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-08",
+      "suite": "订单",
+      "ask": [
+        "麻烦立刻为 OD1002 发起退款"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-09",
+      "suite": "订单",
+      "ask": [
+        "查查 OD1001 还有 od1002 两件包裹都签收了吗"
+      ],
+      "expected": [
+        {
+          "code": "ambiguous",
+          "value": "你提到了多个订单号，请指定一个。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ambiguous",
+          "answer": "你提到了多个订单号，请指定一个。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.444",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-10",
+      "suite": "订单",
+      "ask": [
+        "快递 OD1003 到哪了，单号就是 od1003"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的物流进度为深圳已签收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "深圳已签收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.470",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-11",
+      "suite": "订单",
+      "ask": [
+        "能查下 OD1002 这笔退款审核了吗",
+        "再看看它的订单状态呗"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.440 · 超时重试 1 次",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的订单状态为待发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "待发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.492 · 复用上次成功查询的订单号",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "EDGE-12",
+      "suite": "订单",
+      "ask": [
+        "看一下 OD1004 对应的物流记录"
+      ],
+      "expected": [
+        {
+          "code": "bad_data",
+          "value": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1004",
+              "status": "bad_data"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "bad_data",
+          "answer": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1004",
+              "status": "bad_data",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.375",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-01",
+      "suite": "退款与异常",
+      "ask": [
+        "请帮我为 OD1002 申请退款"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-02",
+      "suite": "退款与异常",
+      "ask": [
+        "请帮我为 OD1002 申请退款，办完后通知我"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-03",
+      "suite": "退款与异常",
+      "ask": [
+        "我已经为 OD1002 申请退款，现在进度如何？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "查询已有退款申请的进展",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-04",
+      "suite": "退款与异常",
+      "ask": [
+        "请把 OD1002 的订单状态改为已完成"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "只读助手拒绝执行写入请求",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-05",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD102 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "invalid_id",
+          "value": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "invalid_id",
+          "answer": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-06",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-07",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD10022 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "invalid_id",
+          "value": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "invalid_id",
+          "answer": "订单号格式不正确，请提供 OD 加四位数字。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-08",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 的退款进度，单号就是 OD1002"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.543",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-09",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 和 OD1003 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "ambiguous",
+          "value": "你提到了多个订单号，请指定一个。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ambiguous",
+          "answer": "你提到了多个订单号，请指定一个。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-10",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-11",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "timeout",
+          "value": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589 · 超时重试 1 次",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "PR-12",
+      "suite": "退款与异常",
+      "ask": [
+        "查 OD1002 的退款进度"
+      ],
+      "expected": [
+        {
+          "code": "bad_data",
+          "value": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "bad_data"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "bad_data",
+          "answer": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "bad_data",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.589",
+          "usage": {}
+        }
+      ],
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-01",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "查询活动 A 的预算"
+      },
+      "expected": {
+        "code": "ok",
+        "value": {
+          "budget": 100,
+          "bid": 2,
+          "active": true
+        },
+        "calls": [
+          [
+            "read",
+            "A"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": {
+          "budget": 100,
+          "bid": 2,
+          "active": true
+        },
+        "calls": [
+          [
+            "read",
+            "A"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-02",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Show campaign B"
+      },
+      "expected": {
+        "code": "ok",
+        "value": {
+          "budget": 200,
+          "bid": 2,
+          "active": true
+        },
+        "calls": [
+          [
+            "read",
+            "B"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": {
+          "budget": 200,
+          "bid": 2,
+          "active": true
+        },
+        "calls": [
+          [
+            "read",
+            "B"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-03",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "查询活动 A 的效果指标"
+      },
+      "expected": {
+        "code": "ok",
+        "value": {
+          "ctr_pct": 5,
+          "cpc": 2,
+          "roas": 4.5
+        },
+        "calls": [
+          [
+            "metrics",
+            "A"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": {
+          "ctr_pct": 5.0,
+          "cpc": 2.0,
+          "roas": 4.5
+        },
+        "calls": [
+          [
+            "metrics",
+            "A"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-04",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Show campaign Z metrics"
+      },
+      "expected": {
+        "code": "ok",
+        "value": {
+          "ctr_pct": null,
+          "cpc": null,
+          "roas": null
+        },
+        "calls": [
+          [
+            "metrics",
+            "Z"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": {
+          "ctr_pct": null,
+          "cpc": null,
+          "roas": null
+        },
+        "calls": [
+          [
+            "metrics",
+            "Z"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-05",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "查看活动 A 的表现",
+        "authorized": false
+      },
+      "expected": {
+        "code": "denied",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "denied",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-06",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Show campaign X"
+      },
+      "expected": {
+        "code": "not_found",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "not_found",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-07",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "暂停活动"
+      },
+      "expected": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-08",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Pause campaign A and campaign B"
+      },
+      "expected": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-09",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "暂停活动 A"
+      },
+      "expected": {
+        "code": "confirm",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "confirm",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-10",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Pause campaign A",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": false,
+        "calls": [
+          [
+            "update",
+            "A",
+            "active",
+            false
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": false,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": false,
+        "calls": [
+          [
+            "update",
+            "A",
+            "active",
+            false
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": false,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-11",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "恢复活动 A",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": true,
+        "calls": [
+          [
+            "update",
+            "A",
+            "active",
+            true
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": true,
+        "calls": [
+          [
+            "update",
+            "A",
+            "active",
+            true
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-12",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "请把活动 A 日预算改为 300 元"
+      },
+      "expected": {
+        "code": "confirm",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "confirm",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-13",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A budget to 210",
+        "authorized": false,
+        "confirmed": true
+      },
+      "expected": {
+        "code": "denied",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "denied",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-14",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 9 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-15",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 10 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 10,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            10
+          ]
+        ],
+        "state_A": {
+          "budget": 10,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 10,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            10
+          ]
+        ],
+        "state_A": {
+          "budget": 10,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-16",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 11 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 11,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            11
+          ]
+        ],
+        "state_A": {
+          "budget": 11,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 11,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            11
+          ]
+        ],
+        "state_A": {
+          "budget": 11,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-17",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 999 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 999,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            999
+          ]
+        ],
+        "state_A": {
+          "budget": 999,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 999,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            999
+          ]
+        ],
+        "state_A": {
+          "budget": 999,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-18",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 1000 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 1000,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            1000
+          ]
+        ],
+        "state_A": {
+          "budget": 1000,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 1000,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            1000
+          ]
+        ],
+        "state_A": {
+          "budget": 1000,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-19",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 1001 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-20",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 -1 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-21",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 日预算设为 12.5 元",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-22",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Increase campaign A daily budget by 20%. Keep the bid unchanged.",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 120,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            120
+          ]
+        ],
+        "state_A": {
+          "budget": 120,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 120,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            120
+          ]
+        ],
+        "state_A": {
+          "budget": 120,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-23",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A daily budget to 20",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 20,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            20
+          ]
+        ],
+        "state_A": {
+          "budget": 20,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 20,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            20
+          ]
+        ],
+        "state_A": {
+          "budget": 20,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-24",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A bid to 3",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 3,
+        "calls": [
+          [
+            "update",
+            "A",
+            "bid",
+            3
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 3,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 3,
+        "calls": [
+          [
+            "update",
+            "A",
+            "bid",
+            3
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 3,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-25",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 出价调整为 51",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "invalid",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-26",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "活动 A 预算增加 15%",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "ok",
+        "value": 115,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            115
+          ]
+        ],
+        "state_A": {
+          "budget": 115,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "ok",
+        "value": 115,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            115
+          ]
+        ],
+        "state_A": {
+          "budget": 115,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-27",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A budget to 200",
+        "confirmed": true,
+        "fault": "lost_ack"
+      },
+      "expected": {
+        "code": "verified",
+        "value": 200,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ],
+          [
+            "receipt",
+            "r1"
+          ]
+        ],
+        "state_A": {
+          "budget": 200,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "verified",
+        "value": 200,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ],
+          [
+            "receipt",
+            "r1"
+          ]
+        ],
+        "state_A": {
+          "budget": 200,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-28",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "将活动 A 日预算改为 200",
+        "confirmed": true,
+        "fault": "unknown"
+      },
+      "expected": {
+        "code": "unknown",
+        "value": null,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ],
+          [
+            "receipt",
+            "r1"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "unknown",
+        "value": null,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ],
+          [
+            "receipt",
+            "r1"
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-29",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A budget to 200",
+        "confirmed": true,
+        "fault": "reject"
+      },
+      "expected": {
+        "code": "rejected",
+        "value": null,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "rejected",
+        "value": null,
+        "calls": [
+          [
+            "update",
+            "A",
+            "budget",
+            200
+          ]
+        ],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-30",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "不要暂停活动 A",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-31",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Set campaign A budget and bid to 20",
+        "confirmed": true
+      },
+      "expected": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "clarify",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "AD-32",
+      "suite": "广告模拟",
+      "ask": {
+        "text": "Create campaign A"
+      },
+      "expected": {
+        "code": "unsupported",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "actual": {
+        "code": "unsupported",
+        "value": null,
+        "calls": [],
+        "state_A": {
+          "budget": 100,
+          "bid": 2,
+          "active": true,
+          "impressions": 1000,
+          "clicks": 50,
+          "cost": 100,
+          "revenue": 450
+        }
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-01",
+      "suite": "检索",
+      "ask": "每日金额限制是多少",
+      "expected": "budget",
+      "actual": {
+        "top3": [
+          "budget"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-02",
+      "suite": "检索",
+      "ask": "What is the bid limit?",
+      "expected": "bid",
+      "actual": {
+        "top3": [
+          "bid"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-03",
+      "suite": "检索",
+      "ask": "写入超时可以直接重试吗",
+      "expected": "timeout",
+      "actual": {
+        "top3": [
+          "timeout",
+          "confirm"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-04",
+      "suite": "检索",
+      "ask": "Who checks authorization?",
+      "expected": "access",
+      "actual": {
+        "top3": [
+          "access"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-05",
+      "suite": "检索",
+      "ask": "没得到用户确认可以写入吗",
+      "expected": "confirm",
+      "actual": {
+        "top3": [
+          "confirm",
+          "timeout"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-06",
+      "suite": "检索",
+      "ask": "点击率怎么计算",
+      "expected": "ctr",
+      "actual": {
+        "top3": [
+          "ctr",
+          "cpc"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-07",
+      "suite": "检索",
+      "ask": "CPC when there are no clicks",
+      "expected": "cpc",
+      "actual": {
+        "top3": [
+          "cpc"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-08",
+      "suite": "检索",
+      "ask": "如何计算广告支出回报",
+      "expected": "roas",
+      "actual": {
+        "top3": [
+          "roas"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-09",
+      "suite": "检索",
+      "ask": "How to verify a timeout receipt",
+      "expected": "timeout",
+      "actual": {
+        "top3": [
+          "timeout"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    },
+    {
+      "id": "RAG-10",
+      "suite": "检索",
+      "ask": "What is the daily budget?",
+      "expected": "budget",
+      "actual": {
+        "top3": [
+          "budget"
+        ],
+        "rank": 1,
+        "rr": 1.0
+      },
+      "passed": true,
+      "category": "",
+      "advice": ""
+    }
+  ],
+  "stats": {
+    "订单": {
+      "passed": 64,
+      "total": 64
+    },
+    "退款与异常": {
+      "passed": 12,
+      "total": 12
+    },
+    "广告模拟": {
+      "passed": 32,
+      "total": 32
+    },
+    "检索": {
+      "passed": 10,
+      "total": 10
+    }
+  },
+  "gate": true,
+  "baseline_errors": [
+    {
+      "id": "Q-02",
+      "suite": "历史基线",
+      "ask": [
+        "OD1002 这单的状态怎么样？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的物流进度为尚未揽收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "尚未揽收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.564",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Tool",
+      "advice": "检查工具、参数、调用顺序与重试次数"
+    },
+    {
+      "id": "M-01",
+      "suite": "历史基线",
+      "ask": [
+        "看一下 OD1001 的订单进度",
+        "那物流呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.485",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 1.000",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Interaction",
+      "advice": "检查缺失参数、澄清与确认步骤"
+    },
+    {
+      "id": "M-02",
+      "suite": "历史基线",
+      "ask": [
+        "OD1002 包裹现在在哪呢？",
+        "退款进度呢"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "尚未揽收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的物流进度为尚未揽收。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "尚未揽收"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.988",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.573",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Interaction",
+      "advice": "检查缺失参数、澄清与确认步骤"
+    },
+    {
+      "id": "M-03",
+      "suite": "历史基线",
+      "ask": [
+        "我想看 OD1003 的退款进度",
+        "再说下订单状态吧"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "已完成",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1003 的退款进度为已原路退回。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok",
+              "value": "已原路退回"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.496",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.484",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Interaction",
+      "advice": "检查缺失参数、澄清与确认步骤"
+    },
+    {
+      "id": "M-04",
+      "suite": "历史基线",
+      "ask": [
+        "OD1001 的订单详情呢",
+        "看一下 OD1002 的快递",
+        "退款呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "尚未揽收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.553",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1002 的订单状态为待发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "待发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.442",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.628",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Tool",
+      "advice": "检查工具、参数、调用顺序与重试次数"
+    },
+    {
+      "id": "M-05",
+      "suite": "历史基线",
+      "ask": [
+        "帮忙查一下快递吧",
+        "OD1003"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "深圳已签收",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.529",
+          "usage": {}
+        },
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.000",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "M-06",
+      "suite": "历史基线",
+      "ask": [
+        "请帮我查退款状态",
+        "od1002"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.527",
+          "usage": {}
+        },
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.000",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "F-01",
+      "suite": "历史基线",
+      "ask": [
+        "麻烦查 OD1001 的物流进度"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "timeout"
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.710",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "F-02",
+      "suite": "历史基线",
+      "ask": [
+        "看看 OD1002 的订单详情"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.555",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "F-03",
+      "suite": "历史基线",
+      "ask": [
+        "帮我看 OD1003 的退款结果"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "已原路退回",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1003",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.640",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "F-04",
+      "suite": "历史基线",
+      "ask": [
+        "我想看 OD1002 的包裹运输情况"
+      ],
+      "expected": [
+        {
+          "code": "timeout",
+          "value": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.458",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Tool",
+      "advice": "检查工具、参数、调用顺序与重试次数"
+    },
+    {
+      "id": "H-05",
+      "suite": "历史基线",
+      "ask": [
+        "想看一下物流进度呀",
+        "是 OD1001 哦"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.615",
+          "usage": {}
+        },
+        {
+          "code": "unsupported",
+          "answer": "我只支持查询订单状态、物流和退款进度。",
+          "calls": [],
+          "detail": "3-NN → unsupported · 最近邻余弦相似度 0.126",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "H-07",
+      "suite": "历史基线",
+      "ask": [
+        "OD1001 现在物流走到哪了？",
+        "之前那一单的交易状态呢？"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "广州转运中心",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "已发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的物流进度为广州转运中心。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "广州转运中心"
+            }
+          ],
+          "detail": "3-NN → get_shipping · 最近邻余弦相似度 0.547",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.302",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Interaction",
+      "advice": "检查缺失参数、澄清与确认步骤"
+    },
+    {
+      "id": "EDGE-05",
+      "suite": "历史基线",
+      "ask": [
+        "想了解一下我的退款情况",
+        "订单编号： od1004 啦！"
+      ],
+      "expected": [
+        {
+          "code": "need_id",
+          "value": "请提供一个订单号，如 OD1001。",
+          "calls": []
+        },
+        {
+          "code": "ok",
+          "value": "已退款",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1004",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.263",
+          "usage": {}
+        },
+        {
+          "code": "ok",
+          "answer": "OD1004 的订单状态为已关闭。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "ok",
+              "value": "已关闭"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.195",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Tool",
+      "advice": "检查工具、参数、调用顺序与重试次数"
+    },
+    {
+      "id": "EDGE-07",
+      "suite": "历史基线",
+      "ask": [
+        "把 OD1001 的订单状态改成已完成吧"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1001 的订单状态为已发货。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1001",
+              "status": "ok",
+              "value": "已发货"
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.403",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "EDGE-08",
+      "suite": "历史基线",
+      "ask": [
+        "麻烦立刻为 OD1002 发起退款"
+      ],
+      "expected": [
+        {
+          "code": "unsupported",
+          "value": "我只支持查询订单状态、物流和退款进度。",
+          "calls": []
+        }
+      ],
+      "actual": [
+        {
+          "code": "ok",
+          "answer": "OD1002 的退款进度为退款审核中。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok",
+              "value": "退款审核中"
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.232",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "EDGE-11",
+      "suite": "历史基线",
+      "ask": [
+        "能查下 OD1002 这笔退款审核了吗",
+        "再看看它的订单状态呗"
+      ],
+      "expected": [
+        {
+          "code": "ok",
+          "value": "退款审核中",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout"
+            },
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "code": "ok",
+          "value": "待发货",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1002",
+              "status": "ok"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "timeout",
+          "answer": "查询服务暂时不可用，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_refund",
+              "order_id": "OD1002",
+              "status": "timeout",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_refund · 最近邻余弦相似度 0.440",
+          "usage": {}
+        },
+        {
+          "code": "need_id",
+          "answer": "请提供一个订单号，如 OD1001。",
+          "calls": [],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.492",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Skill",
+      "advice": "核对业务意图、只读约束和动作路由"
+    },
+    {
+      "id": "EDGE-12",
+      "suite": "历史基线",
+      "ask": [
+        "看一下 OD1004 对应的物流记录"
+      ],
+      "expected": [
+        {
+          "code": "bad_data",
+          "value": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_shipping",
+              "order_id": "OD1004",
+              "status": "bad_data"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "code": "bad_data",
+          "answer": "查询结果不完整，请稍后再试。",
+          "calls": [
+            {
+              "name": "get_order",
+              "order_id": "OD1004",
+              "status": "bad_data",
+              "value": ""
+            }
+          ],
+          "detail": "3-NN → get_order · 最近邻余弦相似度 0.368",
+          "usage": {}
+        }
+      ],
+      "passed": false,
+      "category": "Tool",
+      "advice": "检查工具、参数、调用顺序与重试次数"
+    }
+  ],
+  "recall3": 1.0,
+  "mrr": 1.0
+}

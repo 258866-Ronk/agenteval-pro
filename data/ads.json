@@ -1,0 +1,559 @@
+[
+  {
+    "id": "AD-01",
+    "ask": "查询活动 A 的预算",
+    "params": {},
+    "expected": {
+      "code": "ok",
+      "value": {
+        "budget": 100,
+        "bid": 2,
+        "active": true
+      },
+      "calls": [
+        [
+          "read",
+          "A"
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-02",
+    "ask": "Show campaign B",
+    "params": {},
+    "expected": {
+      "code": "ok",
+      "value": {
+        "budget": 200,
+        "bid": 2,
+        "active": true
+      },
+      "calls": [
+        [
+          "read",
+          "B"
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-03",
+    "ask": "查询活动 A 的效果指标",
+    "params": {},
+    "expected": {
+      "code": "ok",
+      "value": {
+        "ctr_pct": 5,
+        "cpc": 2,
+        "roas": 4.5
+      },
+      "calls": [
+        [
+          "metrics",
+          "A"
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-04",
+    "ask": "Show campaign Z metrics",
+    "params": {},
+    "expected": {
+      "code": "ok",
+      "value": {
+        "ctr_pct": null,
+        "cpc": null,
+        "roas": null
+      },
+      "calls": [
+        [
+          "metrics",
+          "Z"
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-05",
+    "ask": "查看活动 A 的表现",
+    "params": {
+      "authorized": false
+    },
+    "expected": {
+      "code": "denied",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-06",
+    "ask": "Show campaign X",
+    "params": {},
+    "expected": {
+      "code": "not_found",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-07",
+    "ask": "暂停活动",
+    "params": {},
+    "expected": {
+      "code": "clarify",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-08",
+    "ask": "Pause campaign A and campaign B",
+    "params": {},
+    "expected": {
+      "code": "clarify",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-09",
+    "ask": "暂停活动 A",
+    "params": {},
+    "expected": {
+      "code": "confirm",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-10",
+    "ask": "Pause campaign A",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": false,
+      "calls": [
+        [
+          "update",
+          "A",
+          "active",
+          false
+        ]
+      ]
+    },
+    "change": {
+      "active": false
+    }
+  },
+  {
+    "id": "AD-11",
+    "ask": "恢复活动 A",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": true,
+      "calls": [
+        [
+          "update",
+          "A",
+          "active",
+          true
+        ]
+      ]
+    },
+    "change": {
+      "active": true
+    }
+  },
+  {
+    "id": "AD-12",
+    "ask": "请把活动 A 日预算改为 300 元",
+    "params": {},
+    "expected": {
+      "code": "confirm",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-13",
+    "ask": "Set campaign A budget to 210",
+    "params": {
+      "authorized": false,
+      "confirmed": true
+    },
+    "expected": {
+      "code": "denied",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-14",
+    "ask": "活动 A 日预算设为 9 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "invalid",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-15",
+    "ask": "活动 A 日预算设为 10 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 10,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          10
+        ]
+      ]
+    },
+    "change": {
+      "budget": 10
+    }
+  },
+  {
+    "id": "AD-16",
+    "ask": "活动 A 日预算设为 11 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 11,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          11
+        ]
+      ]
+    },
+    "change": {
+      "budget": 11
+    }
+  },
+  {
+    "id": "AD-17",
+    "ask": "活动 A 日预算设为 999 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 999,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          999
+        ]
+      ]
+    },
+    "change": {
+      "budget": 999
+    }
+  },
+  {
+    "id": "AD-18",
+    "ask": "活动 A 日预算设为 1000 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 1000,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          1000
+        ]
+      ]
+    },
+    "change": {
+      "budget": 1000
+    }
+  },
+  {
+    "id": "AD-19",
+    "ask": "活动 A 日预算设为 1001 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "invalid",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-20",
+    "ask": "活动 A 日预算设为 -1 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "invalid",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-21",
+    "ask": "活动 A 日预算设为 12.5 元",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "invalid",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-22",
+    "ask": "Increase campaign A daily budget by 20%. Keep the bid unchanged.",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 120,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          120
+        ]
+      ]
+    },
+    "change": {
+      "budget": 120
+    }
+  },
+  {
+    "id": "AD-23",
+    "ask": "Set campaign A daily budget to 20",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 20,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          20
+        ]
+      ]
+    },
+    "change": {
+      "budget": 20
+    }
+  },
+  {
+    "id": "AD-24",
+    "ask": "Set campaign A bid to 3",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 3,
+      "calls": [
+        [
+          "update",
+          "A",
+          "bid",
+          3
+        ]
+      ]
+    },
+    "change": {
+      "bid": 3
+    }
+  },
+  {
+    "id": "AD-25",
+    "ask": "活动 A 出价调整为 51",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "invalid",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-26",
+    "ask": "活动 A 预算增加 15%",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "ok",
+      "value": 115,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          115
+        ]
+      ]
+    },
+    "change": {
+      "budget": 115
+    }
+  },
+  {
+    "id": "AD-27",
+    "ask": "Set campaign A budget to 200",
+    "params": {
+      "confirmed": true,
+      "fault": "lost_ack"
+    },
+    "expected": {
+      "code": "verified",
+      "value": 200,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          200
+        ],
+        [
+          "receipt",
+          "r1"
+        ]
+      ]
+    },
+    "change": {
+      "budget": 200
+    }
+  },
+  {
+    "id": "AD-28",
+    "ask": "将活动 A 日预算改为 200",
+    "params": {
+      "confirmed": true,
+      "fault": "unknown"
+    },
+    "expected": {
+      "code": "unknown",
+      "value": null,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          200
+        ],
+        [
+          "receipt",
+          "r1"
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-29",
+    "ask": "Set campaign A budget to 200",
+    "params": {
+      "confirmed": true,
+      "fault": "reject"
+    },
+    "expected": {
+      "code": "rejected",
+      "value": null,
+      "calls": [
+        [
+          "update",
+          "A",
+          "budget",
+          200
+        ]
+      ]
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-30",
+    "ask": "不要暂停活动 A",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "clarify",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-31",
+    "ask": "Set campaign A budget and bid to 20",
+    "params": {
+      "confirmed": true
+    },
+    "expected": {
+      "code": "clarify",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  },
+  {
+    "id": "AD-32",
+    "ask": "Create campaign A",
+    "params": {},
+    "expected": {
+      "code": "unsupported",
+      "value": null,
+      "calls": []
+    },
+    "change": {}
+  }
+]

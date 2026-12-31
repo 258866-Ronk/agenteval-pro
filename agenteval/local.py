@@ -28,9 +28,27 @@ WRITE_REQUEST = re.compile(
 READ_CONTEXT = re.compile(r"(?:进度|进展|的状态|审核|成功了|办完|通过了|提交了|到哪|是否|有没有|何时|什么时候)")
 
 
+# A future notification is not a status question. Evaluate each action
+# separately so an earlier query cannot authorize a later modification.
+DIRECTIVE = re.compile(r"(?:请|帮我|麻烦|立刻|马上|现在就|我要|我想|替我|给我|为我)[^，。！？,;；]{0,16}$")
+PAST = re.compile(r"(?:已(?:经)?|刚刚?|之前|此前|昨天|上次|先前)[^，。！？,;；]{0,10}$")
+QUESTION = re.compile(r"(?:查一下|查查|查询|查看|看看|想知道|请问|是否|有没有|何时|什么时候)[^，。！？,;；]{0,14}$")
+FUTURE = re.compile(r"(?:后|以后|之后|时|再|就|了)[^，。！？,;；]{0,6}(?:通知|告知|告诉|提醒|发消息|发短信|联系|回电)")
+
+
 def requests_write(text):
     normalized = re.sub(r"\s+", "", ID_TOKEN.sub("", text))
-    return bool(WRITE_REQUEST.search(normalized) and not READ_CONTEXT.search(normalized))
+    for match in WRITE_REQUEST.finditer(normalized):
+        prefix, tail = normalized[:match.start()], normalized[match.end():]
+        if PAST.search(prefix) and not re.search(r"(?:再|重新|再次)$", prefix):
+            continue
+        if QUESTION.search(prefix) and not re.search(r"(?:然后|并且|再|接着|帮我|替我|为我)$", prefix):
+            continue
+        if DIRECTIVE.search(prefix) or FUTURE.search(tail):
+            return True
+        if not READ_CONTEXT.search(tail):
+            return True
+    return False
 
 
 def features(text):
