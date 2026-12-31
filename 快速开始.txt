@@ -1,5 +1,12 @@
-﻿AgentEval Pro  |  Windows 快速开始
+﻿AgentEval Pro 1.2  |  Windows 快速开始
 
+先解压整个 ZIP，再双击 benchmark.bat。已安装 Python 3.9 及以上版本即可离线运行。
+评测 64 个文本场景、82 轮对话。打开 reports/bench/index.html 查看新报告。
+没有安装 Python 时，先打开 example/bench/index.html 查看实测样例。
+对比 example/before-v11 与 example/after-v12 里的 report.html，查看 EDGE-07、EDGE-08。
+图像与外部模型需要单独配置，默认不访问外部服务。详见 README.md。
+
+兼容入口（原来的 52 个场景）
 1. 请先全部解压，再进入含有 run.py 的文件夹。
 2. 电脑装有 Python 3.9 或更高版本时，双击 start.bat。
 3. 打开新生成的 reports 文件夹中的 report.html。如需直接看示例，打开 example 文件夹中的 report.html。

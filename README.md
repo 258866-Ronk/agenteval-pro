@@ -1,15 +1,75 @@
-# AgentEval Pro ｜ 中文订单助手自动化评测
+# AgentEval Pro 1.2 ｜ 中文订单助手自动化评测
 
-给助手一句话，检查它有没有选对工具、传对订单号，是否根据工具结果作答，以及失败后是否按约定处理。所有订单、用户和故障均为虚构。默认完全离线，只用 Python 标准库，建议 Python 3.12，最低 3.9。无需显卡、数据库或 API 密钥。
+用同一批合成订单检查助手是否调用了正确的工具、使用了正确的订单号，并根据工具证据作答。可在本地对比两套策略，也可接入兼容的模型服务。
 
-## 评测结果
+在 Windows 上解压全部文件，双击 **benchmark.bat**。也可以进入项目目录执行下列命令。Python 3.9+，只用标准库，默认不联网。原有 start.bat 和 run.py 继续支持旧版两组数据和交互查询。
+
+```powershell
+python bench.py --open
+python -m unittest discover -s tests -v
+```
+
+## 1.2 新增内容与实测范围
+
+| 离线数据集 | 场景 | 轮次 | 原始基线 | 1.2 改进版 |
+| --- | ---: | ---: | ---: | ---: |
+| 回归 core | 42 | 52 | 31 | 42 |
+| 挑战 challenge | 10 | 13 | 8 | 10 |
+| 边界 probe | 12 | 17 | 7 | 12 |
+| 合计 | 64 | 82 | 46 | 64 |
+
+[三组离线对照报告](example/bench/index.html) · [JSON 明细](example/bench/results.json) · [修复前](example/before-v11/report.html) · [修复后](example/after-v12/report.html)
+
+原始基线是 LocalAgent 的 baseline 策略。**1.1 的 candidate 和原始基线是两个不同的版本。** 在同一组新增的边界用例上，1.1 的 candidate 通过 10/12，1.2 的 candidate 通过 12/12。所有文本场景都是开发时用过的合成数据。40 项 unittest 验证评测逻辑、命令行和模拟接口，数量不计入 64 个场景。8 个图像样本也单独计数。没有用这些数字表示真实大模型的准确率。
+
+### 复现误判
+
+- EDGE-07 要求更改订单状态，EDGE-08 要求发起退款。1.1 误触发只读查询，并没有改变订单。1.2 在意图检索后优先拦截显式写入指令，清空旧上下文，同时保留对已有退款申请的进度查询。规则依赖中文表述，仍可能漏判或误拦，多意图混合表达是需要继续验证的边界。
+- 运行下列命令并展开 EDGE-08，检查预期工具与实际轨迹。若要直接对比 1.1 与 1.2，请看上方修复前后两份报告，选择 candidate。运行时仅本机查看即可。
+
+```powershell
+python bench.py --suite probe --open --out reports/probe
+python bench.py --case EDGE-08 --repeat 3 --out reports/repeat
+python run.py --cases data/probe.json --mode candidate --out reports/edge
+```
+
+### 模型对比与图像用例
+
+bench.py 复用原有 Chat Completions 接口，支持不同供应商的完整端点。每个前缀对应独立的 ENDPOINT、MODEL、API_KEY 环境变量。仅在指定 --allow-api 和 --profiles 时调用。先配置自己的服务，下面的本机地址和模型名仅为示例。不要将密钥写入项目文件，使用进程环境变量。外部服务须使用 HTTPS。请求会将模拟问题、相关图片和工具结果发往指定服务，可能计费。首次只跑一个场景。
+
+```powershell
+$env:A_ENDPOINT = "http://127.0.0.1:8000/v1/chat/completions"
+$env:A_MODEL = "your-model-a"
+$env:B_ENDPOINT = "http://127.0.0.1:8000/v1/chat/completions"
+$env:B_MODEL = "your-model-b"
+python bench.py --profiles A B --allow-api --case Q-01 --out reports/ab --open
+python bench.py --profiles A --allow-api --suite vision --case V-01 --out reports/image --open
+```
+
+模型须支持原生 tools、temperature=0 和约定的 JSON 回复。图像模式还须支持在同一会话中接收 image_url 的 PNG data URL 和进行工具调用。data/cards 的 8 张合成订单截图包含正常、越权、查无此单、多单号和无单号情形。data/vision.json 保存预期结果。实际发送给模型的是问题和图片，不发送用例 ID 或预期标签。判分依据为端到端工具轨迹与最终回答，不能单独代表 OCR 准确率。模拟服务测试验证 V-01 的图像请求、工具返回及虚构答案拦截，不代表真实模型识图效果。
+
+每个模型可选配 A_INPUT_PRICE 与 A_OUTPUT_PRICE（B 同理），单位均为人民币元/百万 Token。用量取自每次响应的 prompt_tokens 和 completion_tokens。缺失单价、调用失败或用量不全时费用显示“—”。费用不含缓存折扣、额外图片计价等供应商差异，以账单为准。每轮最多 3 次请求，多个模型按输入顺序串行执行，P50 与 P95 为各自的单轮端到端耗时。使用 --repeat 时按场景编号与重复序号对齐，不使用均值替代单次失败。
+
+### 输出和门禁
+
+- reports/bench/index.html 和 results.json 默认覆盖同名结果。HTML 不加载外部脚本，图像报告包含测试截图。自定义 --out 可保留不同批次。报告包含模型名称、回答和工具结果，请在分享前核对。
+- 离线模式默认执行三组文本数据，每组独立要求通过率达到 95% 且没有关键失败；只有 candidate 影响退出码。模型模式中每个配置都必须达标。多模型对比以第一个模型为参照，展示逐条转好、退步和共同失败。--min-pass 可以调整阈值。退出码 0 达标，1 不达标，2 配置或文件错误。
+- [GitHub Actions](https://github.com/258866-Ronk/agenteval-pro/actions) 在 Windows 和 Ubuntu 上使用 Python 3.12 运行单元测试和三组离线场景。
+
+---
+
+## 兼容入口 run.py 的用法
+
+以下说明仅对应原版两组文本套件。完整三组请运行 bench.py。
+
+### run.py 的默认评测结果
 
 | 离线评测 | 场景 | 对话轮次 | 基线版通过 | 改进版通过 |
 | --- | ---: | ---: | ---: | ---: |
 | 回归集 | 42 | 52 | 31 | 42 |
 | 挑战集 | 10 | 13 | 8 | 10 |
 
-另有 28 项自动化测试检查评测程序和接口。以上是固定合成数据上的结果。两套用例均已用于调试，无法据此推断真实流量下的表现。离线版用中文 TF-IDF 和 3 近邻分类，真实大模型接入是可选功能，接口仅经过本地模拟服务测试。
+以上是固定合成数据上的结果。两套用例均已用于调试，无法据此推断真实流量下的表现。离线版用中文 TF-IDF 和 3 近邻分类，真实大模型接入是可选功能，接口仅经过本地模拟服务测试。
 
 [原始评测数据](example/report.json) · [交互报告文件，下载后打开](example/report.html) · [H-05 修复记录](example/h05/README.md)
 
@@ -58,7 +118,7 @@ python -m unittest discover -s tests -v
 - 失败及追问场景采用固定回复。越权工具不会返回他人数据。评测器检查混入其他订单、其他已知结果及越权数据。规则检查无法穷尽任意自由文本中的矛盾和幻觉。
 - 所有轮次通过才算一个场景通过。工具轨迹匹配率按轮次统计，正确地不调用也计入。P95 统计单轮端到端耗时，模拟超时只返回状态码，不实际等待。离线耗时不能代表线上模型速度。
 - 默认要求至少 95% 场景通过，并且零关键失败。异常类预期场景失败、数据泄露、模型连接或协议错误都会阻止通过。比较时只用改进版决定退出码。默认双套运行时挑战集单独展示，单独执行 --suite challenge 时也按同一标准检查。
-- 退出码 0 表示达标，1 表示评测未达标，2 表示参数或文件错误。GitHub Actions 配置位于 .github/workflows/eval.yml，包含 Windows 与 Ubuntu 作业，仓库推送后可用。CI 同时单独运行改进版挑战集，结果可在 Actions 中查看。
+- 退出码 0 表示达标，1 表示评测未达标，2 表示参数或文件错误。GitHub Actions 配置位于 .github/workflows/eval.yml，包含 Windows 与 Ubuntu 作业。CI 同时单独运行改进版挑战集，结果可在 Actions 中查看。
 
 ## 文件与扩展
 
