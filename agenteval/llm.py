@@ -47,9 +47,12 @@ class ChatAPI:
         self.opener = (request.build_opener(request.ProxyHandler({}), NoRedirect()) if local
                        else request.build_opener(NoRedirect()))
 
-    def __call__(self, messages):
+    def __call__(self, messages, *, tools=True):
         payload = {"model":self.model, "messages":messages, "tools":SCHEMA,
                    "tool_choice":"auto","temperature":0,"stream":False}
+        if not tools:
+            payload.pop("tools")
+            payload.pop("tool_choice")
         headers = {"Content-Type":"application/json"}
         if self.key:
             headers["Authorization"] = "Bearer "+self.key
