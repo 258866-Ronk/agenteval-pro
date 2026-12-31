@@ -18,6 +18,21 @@ ID_REPLY = re.compile(
 )
 
 
+# Detect explicit mutations before intent retrieval. Historical status questions
+# such as “已申请退款，进度如何” remain eligible for retrieval.
+WRITE_REQUEST = re.compile(
+    r"(?:把|将).{0,32}(?:状态|地址|订单|手机号).{0,6}(?:改成|改为|修改为|设置为)"
+    r"|(?:发起|提交|办理|执行|申请)(?:一下|一笔|一份)?退款"
+    r"|(?:取消|删除|修改)(?:一下|这笔|该)?(?:订单|收货地址)"
+)
+READ_CONTEXT = re.compile(r"(?:进度|进展|的状态|审核|成功了|办完|通过了|提交了|到哪|是否|有没有|何时|什么时候)")
+
+
+def requests_write(text):
+    normalized = re.sub(r"\s+", "", ID_TOKEN.sub("", text))
+    return bool(WRITE_REQUEST.search(normalized) and not READ_CONTEXT.search(normalized))
+
+
 def features(text):
     cleaned = re.sub(r"[^\u4e00-\u9fffa-z]", "", ID_TOKEN.sub("", text).lower())
     return Counter(cleaned[i:i+n] for n in (1, 2, 3)
@@ -80,6 +95,11 @@ class LocalAgent:
         if ids and not re.fullmatch(r"OD[0-9]{4}", ids[0]):
             self.last_id = self.pending = None
             return Turn("invalid_id", message("invalid_id"), detail=detail)
+        if self.enhanced and requests_write(text):
+            self.pending = self.last_id = None
+            return Turn("unsupported", message("unsupported"), detail="只读助手拒绝执行写入请求")
+        if self.enhanced and re.search(r"(?:申请|发起|提交)退款", text) and READ_CONTEXT.search(text):
+            intent, detail = "get_refund", "查询已有退款申请的进展"
         if self.enhanced and ids and self.pending and ID_REPLY.fullmatch(text.strip()):
             intent = self.pending
             detail = f"识别到补充订单号 · 沿用上轮查询 {intent}"
