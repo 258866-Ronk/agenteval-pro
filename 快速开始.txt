@@ -1,4 +1,11 @@
-﻿AgentEval Pro 1.2  |  Windows 快速开始
+﻿AgentEval Pro 2.0  |  Windows 快速开始
+
+全部解压后双击 suite.bat（Python 3.9+），离线运行 118 个场景。
+结果在 reports/v2 目录，包含 HTML、Excel 和 JSON。
+无需安装也可直接打开 example/v2/index.html 查看样例。
+
+以下为 1.2 兼容入口
+AgentEval Pro 1.2  |  Windows 快速开始
 
 先解压整个 ZIP，再双击 benchmark.bat。已安装 Python 3.9 及以上版本即可离线运行。
 评测 64 个文本场景、82 轮对话。打开 reports/bench/index.html 查看新报告。

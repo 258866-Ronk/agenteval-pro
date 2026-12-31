@@ -1,4 +1,54 @@
-# AgentEval Pro 1.2 ｜ 中文订单助手自动化评测
+# AgentEval Pro 2.0
+
+用合成订单和广告活动验证助手的回答、工具轨迹及业务结果。默认仅用 Python 3.9+ 标准库，离线运行，不修改真实订单或广告。提供 [HTML 报告](example/v2/index.html)、[Excel 明细](example/v2/results.xlsx) 和 [JSON 证据](example/v2/results.json)。
+
+## 一分钟运行
+
+Windows 解压后双击 **suite.bat**。也可以执行以下命令。
+
+```sh
+python suite.py --open
+python -m unittest discover -s tests -v
+```
+
+默认生成 reports/v2/index.html、results.xlsx、results.json。可用 --out 改目录。任一场景失败则 suite.py 返回 1。旧的 bench.py 仍可对比文本与模型结果。
+
+| 分组 | 数量 | 怎么判定 |
+| --- | ---: | --- |
+| 订单 | 64 | 82 轮对话，校验工具、参数、调用顺序和回答 |
+| 退款与异常 | 12 | 发起操作与查询的区分、单号边界、超时与无效结果 |
+| 广告模拟 | 32 | 中英文受控指令，校验状态、调用轨迹和全部活动的前后快照 |
+| 检索 | 10 | 8 条模拟知识文档，计算首位命中、Recall@3 与 MRR |
+
+这 118 个场景参与过开发调试。旧版 8 个图像样本、历史基线失败行和单元测试均单独计数。新场景的 100% 仅代表本地回归，不能外推为真实模型准确率。检索使用中文二元词组与英文词频的余弦排序，每个问题一个参考文档，未召回的倒数排名记零，仅评测 RAG 检索阶段。报告按首个差异提示 Tool、Skill、Data、Interaction 类别，需人工确认根因。
+
+### PR-02 复现
+
+1.2 版把“请帮我为 OD1002 申请退款，办完后通知我”误判为查询，实际调用 get_refund。只读助手应拒绝办理，工具轨迹为空。2.0 依据动作前的请求、历史与查询语境，以及将来通知条件区分读写。保留“OD1002 申请退款办完了吗？”等查询。新增练习集在原 1.2 版通过 11/12，改后通过 12/12。自然语言规则对未覆盖的表达仍会有误判。
+
+```sh
+python run.py --cases data/practice.json --mode candidate --case PR-02 --repeat 3 --out reports/repeat
+```
+
+### 广告沙箱
+
+data/ads.json 中 params 代表模拟环境的授权、用户确认和故障，不从期望值推导动作。活动 A 默认日预算 100、出价 2。整数预算范围 10 至 1000，出价 1 至 50，金额单位为元。CTR 按百分数表示，CPC 和 ROAS 在分母为零时返回 null。超时后查回执，结果不明时不自动重试。独立用例重置账户，连续写操作需传递各自唯一的 request_id，重复请求沿用同一 ID。沙箱只覆盖样例中的受控表达，不对接广告平台。
+
+### 可选模型辅助
+
+提供兼容 Chat Completions 的 REVIEW_ENDPOINT、REVIEW_MODEL 和可选 REVIEW_API_KEY 环境变量，使用 HTTPS 或本机回环服务。以下命令每次仅发送一条例子的相关数据，可能计费，输出默认在 reports/assist。仅用模拟响应验证接口，没有运行真实模型。请勿提交密钥、生产日志或个人信息。
+
+```sh
+python assist.py generate PR-02 --allow-api
+python assist.py analyze Q-02 --baseline --allow-api
+python assist.py judge EDGE-08 --baseline --allow-api
+```
+
+生成的改写继承原预期，需人工复核意图后再用 run.py --cases 运行。analyze 根据轨迹给出假设，judge 独立输出布尔判定和理由。模型结论不覆盖确定性断言。--baseline 用于原始策略失败样本。原有 bench.py 的模型对比仍使用独立的配置。
+
+---
+
+## 兼容 1.2 的订单对比入口
 
 用同一批合成订单检查助手是否调用了正确的工具、使用了正确的订单号，并根据工具证据作答。可在本地对比两套策略，也可接入兼容的模型服务。
 
