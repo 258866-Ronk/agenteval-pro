@@ -1,11 +1,12 @@
 """Opt-in Chat Completions adapter. The service and actions always remain local."""
 import json
 import os
+import re
 from http.client import HTTPException
 from dataclasses import asdict
 from urllib import request, error, parse
 
-from .domain import TOOLS, LABELS, TEXT, Turn, Service
+from .domain import ORDER_RE, TOOLS, LABELS, TEXT, Turn, Service
 
 PROMPT = """你是只读订单助手，只能查订单状态、物流进度和退款进度。
 每轮只查一个订单，只使用真实工具结果。合法订单号是 OD 加四位数字，转成大写。
@@ -70,48 +71,100 @@ class ChatAPI:
             raise ModelFailure("缺少 choices/message") from None
 
 
+ORDER_TOKEN = re.compile(r"(?<![a-z0-9])OD[a-z0-9_-]+", re.I)
+RULES = """
+先校验用户原文中的订单号。OD 后必须恰好有四位数字，不能补零、截断或猜测。
+出现不合法的单号时不要调用工具，按上表返回 invalid_id 和对应的固定回复。
+只有紧邻的上一轮成功查到订单时才允许省略订单号。拒绝访问后不得沿用任何旧单号。
+缺少单号且没有可用上下文就返回 need_id。所有非成功回复均使用 {"code":"状态码","answer":"固定回复"}，不加 Markdown。"""
+
+
 class LLMAgent:
-    def __init__(self, transport):
+    def __init__(self, transport, *, guarded=False):
         self.send = transport
-        self.history = [{"role":"system", "content":PROMPT}]
+        self.guarded = guarded
+        self.history = [{"role":"system", "content":PROMPT + (RULES if guarded else "")}]
+        self.after_denial = False
+
+    def _reset_denied(self):
+        self.history = self.history[:1]
+        self.after_denial = True
 
     def ask(self, text, fault="none"):
         service = Service(fault)
         usage = {}
         before = len(self.history)
         self.history.append({"role":"user","content":text})
+        allow = True
+        if self.guarded and isinstance(text, str):
+            ids = ORDER_TOKEN.findall(text)
+            allow = not (self.after_denial and not ids) and all(ORDER_RE.fullmatch(x) for x in ids)
+        stage = "response"
         try:
             # At most 2 local tool executions + 1 final response.
             for step in range(3):
-                msg, tokens = self.send(self.history)
+                stage = "response"
+                if self.guarded:
+                    msg, tokens = self.send(self.history, tools=allow)
+                else:
+                    msg, tokens = self.send(self.history)
                 for key in ("prompt_tokens","completion_tokens","total_tokens"):
                     if type(tokens.get(key)) is int and tokens[key] >= 0:
                         usage[key] = usage.get(key,0)+tokens[key]
-                calls = msg.get("tool_calls") or []
+                stage = "tool_envelope"
+                calls = msg.get("tool_calls")
+                if calls is not None and not isinstance(calls, list):
+                    raise ValueError
                 if not calls:
+                    stage = "answer_json"
                     reply = json.loads(msg["content"])
+                    stage = "answer_fields"
                     code, answer = reply["code"], reply["answer"]
-                    if (code not in ({"ok", *TEXT} - {"model_error","protocol_error"})
-                            or not isinstance(answer,str) or not answer.strip()):
+                    stage = "answer_code"
+                    if code not in ({"ok", *TEXT} - {"model_error","protocol_error"}):
+                        raise ValueError
+                    stage = "answer_text"
+                    if not isinstance(answer,str) or not answer.strip():
                         raise ValueError
                     self.history.append({"role":"assistant","content":msg["content"]})
+                    if self.guarded:
+                        if code == "denied" or any(c.status == "denied" for c in service.calls):
+                            self._reset_denied()
+                        elif allow:
+                            self.after_denial = False
                     return Turn(code,answer,service.calls,f"完成 {step+1} 次模型请求",usage)
-                if (step == 2 or not isinstance(calls, list) or len(calls) != 1
+                if not allow:
+                    stage = "tool_blocked"
+                    raise ValueError
+                if step == 2:
+                    stage = "tool_limit"
+                    raise ValueError
+                if (len(calls) != 1
                         or calls[0].get("type") != "function"
                         or not isinstance(calls[0]["id"],str) or not calls[0]["id"].strip()):
                     raise ValueError
                 call = calls[0]
+                stage = "tool_name"
                 fn = call["function"]
+                if fn["name"] not in TOOLS:
+                    raise ValueError
+                stage = "arguments_json"
                 args = json.loads(fn["arguments"])
+                stage = "argument_fields"
                 if not isinstance(args,dict) or set(args) != {"order_id"}:
                     raise ValueError
+                stage = "order_id"
                 result = service.call(fn["name"],args["order_id"])
+                if self.guarded and result.status == "denied":
+                    allow = False
                 self.history.append({"role":"assistant","content":None,"tool_calls":calls})
                 self.history.append({"role":"tool","tool_call_id":call["id"],
                                      "content":json.dumps(asdict(result),ensure_ascii=False)})
         except ModelFailure as exc:
             code, detail = "model_error", str(exc)
         except (ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
-            code, detail = "protocol_error", "请核对工具名、参数、调用上限和 JSON 格式"
+            code, detail = "protocol_error", "protocol_error/" + stage
         del self.history[before:]
+        if self.guarded and any(c.status == "denied" for c in service.calls):
+            self._reset_denied()
         return Turn(code, TEXT[code],service.calls,detail,usage)
