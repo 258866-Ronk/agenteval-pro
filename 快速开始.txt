@@ -1,4 +1,8 @@
-﻿AgentEval Pro 2.0  |  Windows 快速开始
+﻿DeepSeek Flash 真实模型回归请双击 Start-DeepSeek-30.bat。
+按提示输入 1 后粘贴密钥。可能产生调用费用。报告位于 reports/deepseek30-v211。
+以下为原有的离线评测说明。
+
+AgentEval Pro 2.0  |  Windows 快速开始
 
 全部解压后双击 suite.bat（Python 3.9+），离线运行 118 个场景。
 结果在 reports/v2 目录，包含 HTML、Excel 和 JSON。
